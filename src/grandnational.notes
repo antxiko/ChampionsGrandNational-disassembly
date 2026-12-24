@@ -1,0 +1,2814 @@
+# Champions - Grand National (Pony Inc., 1984). Generado por work/notas.py a partir de work/notas/*.txt
+
+B 0x9000 ===== LOS GRAFICOS =====
+B 0xb300 ===== CHAMPIONS - GRAND NATIONAL =====
+B 0xb300 
+B 0xb300 La memoria: el cargador en BASIC queda en 0x8001-0x81F8; las variables, de 0x8800 a 0x8D76;
+B 0xb300 la pila, debajo de 0x8FFF; y el juego, de 0x9000 a 0xEADF.
+B 0xb300 En los comentarios, un cuadro es una interrupcion y una vuelta, una pasada del bucle de la carrera (0xCCE3).
+B 0xb30a ===== LOS OBSTACULOS =====
+B 0xb5cf ===== LA MARCA DEL PLANO =====
+B 0xb696 ===== EL AZAR =====
+B 0xb6de ===== EL LATIGO =====
+B 0xb7b7 ===== LOS CAJONES Y EL ORDEN DE LOS SPRITES =====
+B 0xb90e ===== EL JUGADOR =====
+B 0xbf13 ===== LOS RIVALES =====
+B 0xc1e9 ===== PUNTOS, FUERZA Y META =====
+B 0xc3b3 ===== LA ENTRADA EN LOS CAJONES =====
+B 0xc537 ===== PINTAR EN LA PANTALLA =====
+B 0xca45 ===== LA PARTIDA =====
+B 0xce1a ===== LA INTERRUPCION =====
+B 0xcec7 ===== LOS ARBOLES Y LA HIERBA =====
+B 0xcfdf ===== EL SONIDO =====
+B 0xd958 ===== ELEGIR LA CALLE =====
+B 0xdabd ===== LOS PREMIOS =====
+B 0xdc72 ===== EL TITULO Y LAS INSTRUCCIONES =====
+B 0xdee6 ===== LAS TABLAS =====
+D 0x9000 0x9200 arboles Los arboles, en ocho pasos de un pixel: 64 dibujos de 8 x 8
+F 0x9000 8
+D 0x9200 0x9400 letras El alfabeto del juego: 64 letras de 8 x 8
+F 0x9200 8
+D 0x9400 0x9598 obstaculos_y_hierba 51 dibujos: los obstaculos por pasos de un pixel, el agua y las matas de hierba
+F 0x9400 8
+D 0x9598 0x9730 colores_de_obstaculos Los colores de esos 51 dibujos, uno por linea
+F 0x9598 8
+D 0x9730 0x9736 plano_salida Los tres primeros puntos del plano: X, Y. Solo se pasa por ellos en la salida
+F 0x9730 2
+D 0x9736 0x97b2 plano_vuelta Los puntos de la vuelta: X, Y de la marca, uno cada 50 metros
+F 0x9736 2
+D 0x97b2 0x97c6 plano_fin_de_vuelta El final de la vuelta, hasta empalmar con el principio
+F 0x97b2 2
+D 0x97c6 0x97d8 plano_recta_de_meta La recta de meta: la segunda vez se va por aqui
+F 0x97c6 2
+D 0x97d8 0x97e0 plano_meta La meta, dos veces, y el final de la lista
+F 0x97d8 2
+D 0x97e0 0x99c0 plano_del_circuito El dibujo del circuito, 10 x 6 casillas
+F 0x97e0 8
+D 0x99c0 0x9dc0 sprites_1 Los sprites 0x00 a 0x7C, de 16 x 16: postes, cajones, puntos, carteles y salpicadura
+F 0x99c0 16
+D 0x9dc0 0x9ec0 herradura Trozos de la herradura del puesto
+F 0x9dc0 8
+D 0x9ec0 0x9f90 cifras_grandes Las diez cifras de dos casillas de alto, un hueco y el caracter "puesto" (4 casillas). 0xC63E carga del 1 al 8
+F 0x9ec0 8
+D 0x9f90 0xa020 logo_ponyca El logotipo de PONYCA: PC y el nombre, 18 casillas
+F 0x9f90 8
+D 0xa020 0xa820 casillas_de_arboles Las dos filas de arboles en 32 pasos de un pixel: 32 casillas de arriba y 32 de abajo por paso
+F 0xa020 32
+D 0xa820 0xaa20 casillas_de_obstaculos Ocho formas de obstaculo, en ocho pasos de un pixel, 8 casillas por paso
+F 0xa820 8
+D 0xaa20 0xaa68 barras Las nueve casillas de las barras de fuerza y velocidad
+F 0xaa20 8
+D 0xaa68 0xaa70 relleno_de_barras Ocho ceros
+F 0xaa68 8
+D 0xaa70 0xae70 rotulo CHAMPIONS, 32 x 4 casillas
+F 0xaa70 8
+D 0xae70 0xb270 sprites_2 Los sprites 0x80 a 0xFC, de 16 x 16: el galope, el salto, el paso, la caida, el jinete, la firma y 10000
+F 0xae70 16
+D 0xb270 0xb300 mensaje_escondido En ASCII y katakana de medio ancho: Champions, Program ver 1.02, (C) PONY INC., (P) M.Ichinoseki y "programa wo copy shicha ikenai yo!" (no se puede copiar el programa)
+F 0xb270 16
+D 0xb7ae 0xb7b7 bits_de_direccion Los cuatro bits de cada direccion de GTSTCK: nada, arriba, arriba-derecha...
+F 0xb7ae 9
+D 0xc55f 0xc566 registros_vdp Registros 0 a 6: modo grafico 2, sprites de 16 x 16 sin ampliar, casillas en 0x1800, colores en 0x2000, dibujos en 0x0000, sprites en 0x1B00 y 0x3800
+F 0xc55f 7
+D 0xc566 0xc567 sobra_registros Un cero mas, el del registro 7: el bucle solo manda siete, y el borde se queda con el COLOR del cargador
+F 0xc566 1
+D 0xd110 0xd11e ordenes_de_musica Las rutinas de M, T, S, V, o, L y R
+F 0xd110 w7
+D 0xd19d 0xd1a4 letras_de_orden R L o V S T M
+F 0xd19d 7
+D 0xd1a4 0xd1b0 letras_de_nota B a A g G f F E d D c C: las minusculas son los bemoles
+F 0xd1a4 12
+D 0xd1e2 0xd1ea ficha_de_voz Como empieza una voz: puntero, espera 1, octava 3 (la cuarta), longitud 4, tempo 100, volumen 12
+F 0xd1e2 8
+D 0xd325 0xd3cd periodos Los periodos de las siete octavas, de C a B
+F 0xd325 w12
+D 0xd544 0xd58a tabla_de_efectos Donde empieza cada uno de los 35 efectos
+F 0xd544 w5
+D 0xd58a 0xd7d2 efectos_de_sonido Cada paso son 9 bytes: tono y ruido, ruido, tono (2), envolvente (2), cuadros (2) y forma. Un 0 acaba el efecto
+F 0xd58a 9
+D 0xd7d2 0xd82f musica_salida La llamada de la salida: una voz
+F 0xd7d2 32
+D 0xd82f 0xd8a4 musica_llegada La de la llegada: dos voces separadas por una coma
+F 0xd82f 32
+D 0xd8a4 0xd8df musica_eleccion La de elegir la calle: dos voces
+F 0xd8a4 32
+D 0xd8df 0xd918 musica_buena_suerte La de despues de elegir: dos voces
+F 0xd8df 32
+D 0xd918 0xd958 musica_final La de GAME OVER: dos voces
+F 0xd918 32
+D 0xdee6 0xdf76 fichas_de_obstaculos Nueve fichas de 16 bytes: X de los postes, forma, colores, dibujos, pieza de detras, ancho y altura del choque, borde de detras, cartel, su color y puntos en BCD
+F 0xdee6 16
+D 0xdf76 0xdff2 recorrido Los 30 obstaculos: metro (2 bytes), ficha y un 0. Acaba en 0xFFFF
+F 0xdf76 4
+D 0xdff2 0xe01a casillas_de_herradura 8 x 5
+F 0xdff2 8
+D 0xe01a 0xe02c casillas_de_ponyca 6 x 3
+F 0xe01a 6
+D 0xe02c 0xe0df textos_de_carrera 14 textos: primer dibujo, cuantos se colorean, color, letras y 0xFF
+F 0xe02c 16
+D 0xe0df 0xe120 textos_del_marcador 7 textos
+F 0xe0df 16
+D 0xe120 0xe1e5 textos_de_eleccion 14 textos. OBSTACE 30 (dibujos 0x0E a 0x17) esta mal escrito y no se pinta: al final va otro OBSTACLE, que es el que sale
+F 0xe120 16
+D 0xe1e5 0xe27c textos_del_titulo 8 textos. "KIKAKU" y "SEISAKU" van en katakana: idea y produccion
+F 0xe1e5 16
+D 0xe27c 0xe38e textos_de_instrucciones 24 textos
+F 0xe27c 16
+D 0xe38e 0xe3ae casillas_de_hierba Una mata en ocho pasos de un pixel
+F 0xe38e 4
+D 0xe3ae 0xe40e vueltas_por_velocidad Para cada velocidad, las vueltas que puede haber entre dos pulsaciones para seguir acelerando
+F 0xe3ae 16
+D 0xe40e 0xe5ce saltos Los siete saltos, segun la velocidad: 32 parejas de dibujo y lo que cambia la Y. 0xFF los acaba. El ultimo es tambien el de los rivales
+F 0xe40e 32
+D 0xe5ce 0xe61e tramos Las curvas para el jugador: metro, tipo y un 0
+F 0xe5ce 4
+D 0xe61e 0xe625 lo_que_se_abre Los pixeles de cada tipo de curva
+F 0xe61e 7
+D 0xe625 0xe62b vueltas_de_curva Cada cuantas vueltas, segun la velocidad
+F 0xe625 6
+D 0xe62b 0xe631 vueltas_de_zancada Las vueltas que dura cada dibujo del galope, segun la velocidad
+F 0xe62b 6
+D 0xe631 0xe647 vuelo_del_jinete_xy Once pasos: X, Y
+F 0xe631 2
+D 0xe647 0xe677 dibujos_de_caida 24 pasos: el dibujo del caballo y el del jinete
+F 0xe647 2
+D 0xe677 0xe983 rivales Los 39 rivales como salen, 20 bytes cada uno: Y (+1), metro (+2), velocidad (+9), dibujo (+10) y lo que tarda en cambiar de velocidad (+15)
+F 0xe677 20
+D 0xe983 0xe9bf ritmo_de_la_carrera Por cada 256 metros: cuanto tardan los rivales en cambiar de velocidad y lo que se le suma
+F 0xe983 2
+D 0xe9bf 0xea0f premios_por_puesto Los cuarenta premios, en BCD entre 10: 50000 al primero
+F 0xe9bf w10
+D 0xea0f 0xeae0 recorrido_de_los_rivales Los obstaculos y las curvas (bit 7) juntos: metro, tipo y un 0. Detras, relleno
+F 0xea0f 4
+L 0xb300 arranca Aqui salta el BLOAD"CAS:",R del cargador
+C 0xb300 se guarda la pila del BASIC, pero nadie la recupera: el juego no vuelve
+C 0xb304 modo grafico 2, pantalla y colores a cero
+L 0xb30a pinta_obstaculo Las 11 filas del obstaculo, lo que quepa de el, y sus postes
+C 0xb30a sin columnas todavia
+C 0xb30b a cero: columnas del obstaculo que se ven
+C 0xb30e hay obstaculo a la vista
+C 0xb312 no hay ninguno a la vista
+C 0xb313 columna del obstaculo, con signo
+C 0xb319 DE: columnas del dibujo que se salen por la izquierda
+C 0xb31c 32 menos la columna: las que quedan hasta el borde derecho
+C 0xb31d positivo: entra entero por la izquierda
+C 0xb31f columna del obstaculo, con signo
+C 0xb322 columna negativa: asoma por la izquierda
+C 0xb324 el dibujo mide 8 columnas
+C 0xb326 ya ha salido entero: se acabo este obstaculo
+C 0xb328 se salta las columnas que ya no se ven
+C 0xb329 y se pinta desde la columna 0
+C 0xb32d 8 menos las que se saltan
+C 0xb32e columnas del obstaculo que se ven
+L 0xb333 ya_ha_salido
+L 0xb336 entra_por_la_derecha
+C 0xb336 si le caben 8, 8
+L 0xb33c guarda_ancho
+C 0xb33c columnas del obstaculo que se ven
+L 0xb33f busca_el_dibujo
+C 0xb33f la forma del que se pinta
+C 0xb342 64 bytes por forma: 8 pasos de 8 casillas
+C 0xb34c paso fino, de 0 a 7
+C 0xb34f mas 8 por cada pixel del paso fino
+C 0xb355 mas las que se salta por la izquierda
+C 0xb356 las casillas de los obstaculos
+C 0xb35d columna
+C 0xb35e fila 3
+C 0xb365 el dibujo y la pantalla se guardan en los otros registros mientras van los sprites
+C 0xb366 primero los postes, para que vayan a la vez que el dibujo
+C 0xb36a 11 filas iguales, de la 3 a la 13
+L 0xb36c otra_fila_del_obstaculo
+C 0xb36c se guardan las vueltas que faltan
+C 0xb36d la misma fila de casillas, once veces
+C 0xb36f cuantas columnas
+C 0xb372 las columnas
+C 0xb373 a la VRAM
+C 0xb377 una fila mas abajo
+C 0xb37c el dibujo no avanza: todas las filas son la misma
+L 0xb381 manda_postes Los 15 sprites de los postes, del 16 al 30
+C 0xb381 su copia en la memoria
+C 0xb384 atributos del sprite 16
+C 0xb387 15 sprites de 4 bytes
+L 0xb38d siguiente_obstaculo Quita el obstaculo y prepara el que viene
+C 0xb38d ya no hay ninguno
+C 0xb38e a cero: hay obstaculo a la vista
+L 0xb395 mueve_obstaculo Corre el obstaculo, sus postes y los dos bordes con los que se juzga el salto
+C 0xb395 hay obstaculo a la vista
+C 0xb39a columnas que ha corrido la pantalla en esta vuelta
+C 0xb39e columna del obstaculo, con signo
+C 0xb3a1 una columna mas a la izquierda, o ninguna
+C 0xb3a2 dentro de la pantalla
+C 0xb3a6 de -7 a -1: asoma por la izquierda
+C 0xb3aa justo -8
+C 0xb3ae mas alla: fuera
+L 0xb3b1 en_menos_ocho
+C 0xb3b2 si el paso fino no es 0 todavia se ve una punta
+L 0xb3bc sigue_a_la_vista
+C 0xb3bc columna del obstaculo, con signo
+C 0xb3bf los postes
+C 0xb3c2 pixeles que corre la pantalla en esta vuelta
+C 0xb3c6 el borde de delante, en pixeles
+C 0xb3ca borde de delante del obstaculo
+C 0xb3cd y el de detras
+C 0xb3d1 borde de detras
+L 0xb3d5 mueve_postes Los dos postes del obstaculo y la pieza que los junta
+C 0xb3d5 el poste de delante
+C 0xb3d9 sus siete sprites
+C 0xb3df el poste de detras
+C 0xb3e3 los 15 sprites de los postes
+C 0xb3e9 el sprite 15 va pegado al primero del poste de detras
+C 0xb3ec los 15 sprites de los postes
+C 0xb3ef copia Y
+C 0xb3f1 copia X
+C 0xb3f5 su color sale negro (1)
+C 0xb3f6 se queda solo el bit de adelantar 32 pixeles
+L 0xb3fc mueve_un_poste IX: estado, X, resto y color. HL: sus sprites
+C 0xb3fc estado del poste
+C 0xb400 estado 0: nada
+C 0xb401 estado 3: ya sale por la izquierda
+C 0xb405 estado 1: todavia no ha entrado por la derecha
+C 0xb409 pixeles que corre la pantalla en esta vuelta
+C 0xb40c lo que corre la pantalla
+C 0xb40d lo que le falta para entrar
+C 0xb411 lo que le falta para entrar
+C 0xb414 todavia no
+C 0xb415 entra: estado 2, a la vista
+C 0xb419 con la X que toque
+C 0xb41d le pone sus alturas
+L 0xb423 poste_por_la_izquierda
+C 0xb423 pixeles que corre la pantalla en esta vuelta
+C 0xb426 lo que corre
+C 0xb427 su X
+C 0xb42a corre con la pantalla
+C 0xb42b su X
+C 0xb42e se ha salido del todo
+C 0xb430 menos de 16 con el bit de adelanto: ya no se ve
+C 0xb434 aun se ve
+L 0xb436 poste_a_la_vista
+C 0xb436 pixeles que corre la pantalla en esta vuelta
+C 0xb43a su X
+C 0xb43d a la izquierda
+C 0xb43e su X
+C 0xb441 sigue dentro
+C 0xb443 ha pasado de 0
+C 0xb446 32 mas a la derecha...
+C 0xb448 su X
+C 0xb44b ...y el bit 7 del color, que en el VDP resta 32: asi se esconde poco a poco por el borde
+C 0xb44f estado 3
+L 0xb455 esconde_poste
+C 0xb455 siete sprites
+L 0xb45a esconde_sprite
+C 0xb45a Y = 0xCF: debajo de la pantalla
+L 0xb460 pasa_x_y_color
+L 0xb462 otro_sprite_del_poste
+C 0xb463 la misma X para los siete
+C 0xb469 y el mismo color
+L 0xb471 mira_si_toca_obstaculo Cuando la carrera llega a su metro, saca el obstaculo por la derecha
+C 0xb471 hay obstaculo a la vista
+C 0xb475 ya hay uno
+C 0xb476 donde va la carrera
+C 0xb479 donde esta el siguiente
+C 0xb480 todavia no toca
+C 0xb481 los dieciseisavos de metro ya recorridos...
+C 0xb484 ...entre 8: una columna o ninguna
+C 0xb48b columna 31 menos eso
+C 0xb48e columna del obstaculo, con signo
+C 0xb491 la forma del dibujo
+C 0xb494 la forma del que se pinta
+C 0xb497 y sus postes
+C 0xb49a hay obstaculo
+C 0xb49c hay obstaculo a la vista
+C 0xb49f su ficha
+C 0xb4a3 lo ancho de la zona en la que se choca
+C 0xb4a6 ancho de la zona de choque
+C 0xb4a9 lo alto que hay que ir para pasarlo
+C 0xb4ac altura que hay que llevar
+C 0xb4af el dibujo de los puntos
+C 0xb4b2 dibujo de los puntos
+C 0xb4b5 y su color
+C 0xb4b8 su color
+C 0xb4bb los puntos, en BCD
+C 0xb4be y el bajo
+C 0xb4c1 los puntos del obstaculo
+C 0xb4c4 columna por 8: pixeles
+C 0xb4cb dieciseisavos de metro
+C 0xb4ce mas el resto fino
+C 0xb4d2 borde de delante
+C 0xb4d4 borde de delante del obstaculo
+C 0xb4d7 la ficha dice cuanto mide
+C 0xb4db borde de detras
+C 0xb4df sin juzgar todavia
+L 0xb4e3 prepara_postes Dibujo, color y sitio de los postes, segun la ficha del obstaculo
+C 0xb4e3 la ficha del obstaculo
+C 0xb4e7 color del primer sprite del poste de delante
+C 0xb4ea color del poste de delante
+C 0xb4ed su color
+C 0xb4f3 color del de detras
+C 0xb4f6 su color
+C 0xb4fc el sprite 15, negro
+C 0xb4fe los 15 sprites de los postes
+C 0xb504 dos postes
+L 0xb506 otro_poste
+C 0xb506 el dibujo de la punta de arriba
+C 0xb50b cinco tramos iguales
+C 0xb50d el del medio es el siguiente dibujo
+L 0xb50f otro_tramo
+C 0xb513 y el pie, el que sigue
+C 0xb517 la ficha guarda seguidos los de los dos postes
+C 0xb51c la ficha del obstaculo
+C 0xb520 el dibujo del sprite 15
+C 0xb524 columna del obstaculo en pixeles
+C 0xb52b paso fino, de 0 a 7
+C 0xb52f 8 menos el paso fino
+C 0xb533 se guarda en C
+C 0xb534 los 15 sprites de los postes
+C 0xb537 lo que se aparta el poste de delante (con signo)
+C 0xb53a con acarreo si pasa de 255
+C 0xb53b su X
+C 0xb541 y el de detras
+C 0xb545 su X
+C 0xb548 si aun no cabe en la pantalla, esto es lo que le falta
+C 0xb54b se guarda el acarreo
+C 0xb551 estado 2: a la vista
+C 0xb553 la suma no se ha pasado de 255
+C 0xb555 estado 1: esperando
+L 0xb557 mira_columna
+C 0xb557 C era 0: obstaculo pegado al borde
+L 0xb55d guarda_estado
+C 0xb55d poste de detras: estado
+C 0xb560 el de delante siempre a la vista
+C 0xb562 poste de delante: estado
+C 0xb565 los 15 sprites de los postes
+C 0xb56b poste de detras: estado
+C 0xb56e si el de detras espera, sus sprites van escondidos
+C 0xb57e el sprite 15 sigue al poste de detras
+L 0xb582 ultimo_sprite
+L 0xb584 siete_iguales Pone A en siete sprites seguidos (el campo al que apunta HL)
+L 0xb589 otro_igual
+L 0xb58e alturas_poste Las siete Y de un poste, de 16 en 16 desde la 7
+C 0xb593 la primera, en la linea 7
+L 0xb595 otra_altura
+C 0xb597 el siguiente sprite, 16 lineas mas abajo
+L 0xb59c lee_obstaculo Del recorrido: en que metro esta el siguiente y que ficha tiene
+C 0xb59c por donde va el recorrido
+C 0xb5a0 el metro, dos bytes
+C 0xb5a3 el metro, byte alto
+C 0xb5a6 el metro del proximo obstaculo
+C 0xb5a9 el numero de ficha
+C 0xb5ae por 16
+C 0xb5b2 las fichas
+C 0xb5b6 la ficha del obstaculo
+C 0xb5bb la forma del dibujo va en el tercer byte
+C 0xb5bc la forma del siguiente
+C 0xb5bf cuatro bytes por obstaculo
+C 0xb5c4 por donde va el recorrido
+L 0xb5c9 compara Compara HL con DE sin tocar HL: acarreo si es menor, cero si son iguales
+L 0xb5cf mueve_marca_del_plano La marca del plano avanza un punto cada 50 metros
+C 0xb5cf el metro de la carrera
+C 0xb5d2 el metro de la ultima vez
+C 0xb5d6 donde va, para la proxima
+C 0xb5d9 metros recorridos en esta vuelta
+C 0xb5da metros desde la ultima vez
+C 0xb5dc metros de sobra
+C 0xb5e0 mas los que sobraron
+C 0xb5e1 50 metros
+C 0xb5e7 menos de 50: la marca no se mueve
+C 0xb5f2 de 50 a 99: un punto (dos bytes)
+C 0xb5fd 100 o mas: dos puntos
+L 0xb603 guarda_sobra
+C 0xb604 lo que sobra se guarda
+C 0xb606 metros de sobra
+C 0xb609 el punto del plano
+C 0xb60c avanza por la lista de puntos
+C 0xb60e el metro de la carrera
+C 0xb611 7220 metros: la meta
+C 0xb617 recupera el punto
+C 0xb61a el ultimo punto del plano
+L 0xb61f no_ha_llegado
+C 0xb61f el cruce, donde se separan la segunda vuelta y la recta final
+C 0xb627 ya ha dado una vuelta?
+C 0xb62b no: sigue por la vuelta
+C 0xb62d si: por la recta de meta
+L 0xb632 mira_fin_de_vuelta
+C 0xb632 el final de la vuelta
+C 0xb63b el metro de la carrera
+C 0xb63e y aun no lleva 4000 metros
+C 0xb647 otra vez al principio, un poco mas adelante
+C 0xb64c la segunda vuelta
+L 0xb64f pinta_marca
+C 0xb64f el punto del plano
+C 0xb652 cuenta del parpadeo
+C 0xb655 parpadea cada 12 vueltas
+C 0xb656 cada vuelta
+C 0xb65d cuenta del parpadeo
+C 0xb660 encendido o apagado
+C 0xb663 cambia de color
+C 0xb665 encendido o apagado
+L 0xb668 elige_color
+C 0xb668 encendido o apagado
+C 0xb66c negro
+C 0xb670 o rojo
+L 0xb672 manda_marca
+C 0xb673 los puntos son X, Y
+C 0xb676 el dibujo de un punto de 2 x 2
+C 0xb678 el sprite 31
+L 0xb67e pinta_distancia Lo que falta para la meta, en metros
+C 0xb67e 7220
+C 0xb681 el metro de la carrera
+C 0xb688 pasada la meta, cero
+L 0xb68d pinta_metros
+C 0xb68e columna 5, fila 22
+L 0xb696 azar Un numero al azar a partir del anterior y del registro R
+C 0xb697 la semilla del azar
+C 0xb69a R cambia con cada instruccion
+C 0xb69c el acarreo sale de R
+C 0xb69e la semilla, girada
+C 0xb6a4 y mezclada dos veces mas con R
+C 0xb6ab la semilla del azar
+C 0xb6ae mezcla los dos bytes
+L 0xb6b1 azar_0_a_10 De 0 a 10; del 3 al 7 sale el doble de veces
+C 0xb6b4 de 0 a 15
+C 0xb6b6 de 0 a 10 vale
+C 0xb6b9 de 11 a 15 se quedan en 3 a 7
+L 0xb6bc azar_0_a_7
+C 0xb6bd R girado...
+C 0xb6c5 ...con R otra vez
+C 0xb6c7 la semilla del azar
+C 0xb6ca y la semilla, solo el byte bajo
+C 0xb6cb la semilla del azar
+C 0xb6ce de 0 a 7
+L 0xb6d2 azar_0_a_31
+L 0xb6d8 azar_0_a_15
+L 0xb6de velocidad_con_latigo Cada pulsacion nueva de izquierda o derecha acelera, y mas cuanto menos tiempo hace de la anterior
+C 0xb6de caida: 0 no, 1 cayendo, 2 en el suelo
+C 0xb6e2 caido: no
+C 0xb6e3 0 en carrera, 2 cruzada la meta, 3 premios
+C 0xb6e8 cruzada la meta: no
+C 0xb6ec ha habido pulsacion nueva?
+C 0xb6ef vueltas desde la ultima pulsacion
+C 0xb6f2 cuenta las vueltas que hace de la ultima
+C 0xb6f5 sin pasar de 255
+L 0xb6f7 frena
+C 0xb6f7 vueltas desde la ultima pulsacion
+C 0xb6fa cuenta para frenar
+C 0xb6fe el contador vuelve siempre a 1: frena en todas las vueltas
+C 0xb702 cuenta para frenar
+C 0xb705 la velocidad
+C 0xb708 uno menos de velocidad
+C 0xb70c sin bajar de 0
+L 0xb70e guarda_velocidad
+C 0xb70e a cero: la velocidad
+L 0xb711 fin_de_frena
+L 0xb712 acelera
+C 0xb712 como mucho cinco puntos por pulsacion
+L 0xb714 otro_punto
+C 0xb714 cuanto mas corre, mas deprisa hay que pulsar
+C 0xb71a tabla de vueltas por velocidad
+C 0xb71e vueltas desde la ultima pulsacion
+C 0xb721 llega a tiempo?
+C 0xb724 no: se acabo
+L 0xb726 a_tiempo
+C 0xb726 la velocidad
+C 0xb729 95 es el tope
+C 0xb730 la velocidad
+C 0xb733 un punto mas de velocidad
+L 0xb736 cuenta_de_cero
+C 0xb737 a cero: vueltas desde la ultima pulsacion
+L 0xb73b latigo_de_la_demo En la demostracion el juego se pulsa solo
+C 0xb73b el metro de la carrera
+C 0xb73e los primeros 5 metros, siempre
+C 0xb748 cuenta atras
+C 0xb74d y despues, cada 2 a 5 vueltas al azar
+C 0xb754 cuenta de la demostracion
+C 0xb757 como si se hubiera pulsado
+L 0xb75a hay_pulsacion_nueva A = 1 si acaba de pulsarse izquierda o derecha. Dejarla apretada no cuenta
+C 0xb75a demostracion
+C 0xb75e en la demostracion pulsa el juego
+C 0xb760 lo que hay pulsado ahora
+C 0xb766 teclas sueltas
+C 0xb769 lo que estaba suelto en la vuelta anterior
+C 0xb76a izquierda
+C 0xb76e estaba suelta?
+C 0xb772 si: pulsacion nueva
+L 0xb778 izquierda_suelta
+L 0xb77a mira_derecha
+C 0xb77a derecha, lo mismo
+L 0xb788 derecha_suelta
+L 0xb78a guarda_teclas
+C 0xb78b teclas sueltas
+L 0xb790 lee_direcciones Los cursores y el mando 1, juntos: bit 0 arriba, 1 abajo, 2 izquierda, 3 derecha
+C 0xb790 los cursores
+C 0xb79a el mando 1
+C 0xb7a3 vale cualquiera de los dos
+L 0xb7a5 direccion_a_bits De las nueve direcciones de la BIOS a cuatro bits
+C 0xb7a6 la direccion hace de indice
+C 0xb7a8 nueve bytes
+C 0xb7ac los cuatro bits
+L 0xb7b7 mueve_cajones Los ocho cajones de salida se quedan atras cuando arranca la carrera
+C 0xb7b7 su estado
+C 0xb7bb ya no estan
+C 0xb7bc su estado
+C 0xb7bf 2: saliendo por la izquierda
+C 0xb7c3 corren con la pantalla
+C 0xb7c7 X de los cajones
+C 0xb7cb X de los cajones
+C 0xb7ce siguen dentro
+C 0xb7d0 32 mas y el bit 7 del color, para esconderse poco a poco por el borde
+C 0xb7d2 X de los cajones
+C 0xb7d7 estado 2
+C 0xb7da su color
+L 0xb7e1 cajones_saliendo
+C 0xb7e1 pixeles que corre la pantalla en esta vuelta
+C 0xb7e5 X de los cajones
+C 0xb7e9 X de los cajones
+C 0xb7ec fuera
+C 0xb7ee quedan mas de 16: aun se ven
+L 0xb7f2 cajones_fuera
+C 0xb7f3 fuera de la pantalla
+C 0xb7f6 X de los cajones
+L 0xb7f9 pinta_cajones
+C 0xb7f9 al final de la lista de sprites
+C 0xb7fc ocho cajones
+C 0xb7fe el primero en la linea 17
+L 0xb800 otro_cajon
+C 0xb802 X de los cajones
+C 0xb806 cerrado (0x44) o abierto (0x48)
+C 0xb807 la misma para los ocho
+C 0xb80c azul, o azul con el bit 7
+C 0xb811 uno cada 11 lineas: una calle
+C 0xb817 final de la lista de sprites
+C 0xb81a sprites en la lista
+C 0xb81d ocho sprites mas en la lista
+C 0xb81f sprites en la lista
+L 0xb823 manda_por_altura Ordena los sprites de abajo a arriba y los manda: el que esta mas abajo tapa a los demas
+C 0xb826 cuantos hay
+L 0xb82b manda_sprites Los sprites del cuadro, con el jugador en su sitio
+C 0xb82b su estado
+C 0xb82f sin cajones: se ordena de otra manera, mas rapida
+C 0xb832 borra la copia
+C 0xb835 el del jugador
+C 0xb838 al final de la lista, como uno mas
+C 0xb844 sprites en la lista
+C 0xb847 uno mas
+C 0xb848 sprites en la lista
+L 0xb84b ordena_por_altura
+C 0xb84c la copia que va a la VRAM
+L 0xb84f otro_mas_abajo
+C 0xb84f quedan estos por colocar
+C 0xb851 la lista
+C 0xb857 mira todos
+C 0xb85b el mayor hasta ahora
+L 0xb85d mira_uno
+C 0xb85d su Y
+C 0xb85e mas abajo que el mejor?
+C 0xb862 apunta cual
+L 0xb865 siguiente_de_la_lista
+C 0xb868 el elegido se copia
+C 0xb869 el elegido
+C 0xb86c Y, X, dibujo y color
+C 0xb874 el elegido
+C 0xb877 y se borra de la lista con Y = 0
+C 0xb87c la copia de los sprites
+C 0xb87f atributos del sprite 0
+C 0xb882 los 16 primeros
+L 0xb888 borra_copia Esconde los 16 sprites de la copia
+C 0xb888 la copia de los sprites
+C 0xb890 0xC8: debajo de la pantalla
+L 0xb892 borra_uno
+L 0xb897 en_dos_mitades Los que estan mas abajo que el jugador, delante de el; los demas, detras
+C 0xb89a el jugador va en medio
+C 0xb89e en la posicion 16 de la copia
+C 0xb8a9 los de delante crecen hacia atras
+C 0xb8ac sitio para el siguiente de delante
+C 0xb8af y los de detras, hacia delante
+C 0xb8b2 y para el siguiente de detras
+C 0xb8b5 la Y del jugador
+C 0xb8b6 sprites en la lista
+C 0xb8ba no hay nadie mas
+C 0xb8bd la lista de los rivales
+L 0xb8c0 otro_rival_a_su_sitio
+C 0xb8c1 la Y del jugador
+C 0xb8c2 mas abajo que el jugador?
+C 0xb8c5 no: detras
+C 0xb8c9 cuatro bytes
+C 0xb8d1 el sitio del siguiente de detras
+L 0xb8d7 delante
+C 0xb8d7 si: delante
+C 0xb8e4 el siguiente, 4 bytes antes de este
+C 0xb8e7 4 bytes atras, contando los que ya ha andado ldi
+C 0xb8e8 sitio para el siguiente de delante
+L 0xb8ec siguiente_rival
+L 0xb8ef manda_desde_el_primero
+C 0xb8ef sitio para el siguiente de delante
+C 0xb8f2 el primero de delante es donde empieza lo que se manda
+C 0xb8f9 16 sprites
+L 0xb8ff borra_detras Esconde los quince sitios de detras del jugador
+C 0xb8ff la copia de los sprites
+L 0xb909 borra_otro
+L 0xb90e jugador Mueve al jugador y prepara su sprite: caballo y jinete juntos, o cada uno por su lado si se ha caido
+C 0xb911 caida: 0 no, 1 cayendo, 2 en el suelo
+C 0xb915 caido
+C 0xb917 el sprite del jugador
+C 0xb91a Y del caballo
+C 0xb91d Y
+C 0xb91f X del caballo
+C 0xb922 X
+C 0xb924 dibujo del caballo
+C 0xb927 el dibujo del caballo
+C 0xb929 blanco
+L 0xb92c sprites_de_caido
+C 0xb92c el paso de la caida
+C 0xb930 el 0 y el 1 usan el mismo dibujo
+L 0xb933 dibujo_de_caida
+C 0xb933 dos dibujos por paso: caballo y jinete
+C 0xb937 la tabla
+C 0xb93c el caballo
+C 0xb93f caida: Y del caballo
+C 0xb944 caida: X del caballo
+C 0xb949 su dibujo
+C 0xb94e el jinete, como un sprite mas de la lista
+C 0xb951 caida: Y del jinete
+C 0xb955 Y = 0 lo borraria la ordenacion: se cambia por 255
+L 0xb958 y_del_jinete
+C 0xb95a caida: X del jinete
+C 0xb95f el segundo de la pareja
+C 0xb960 caida: 0 no, 1 cayendo, 2 en el suelo
+C 0xb963 ya en el suelo?
+C 0xb965 jinete tumbado
+L 0xb96a pon_jinete
+C 0xb96f final de la lista de sprites
+C 0xb972 un sprite mas en la lista
+L 0xb977 segun_estado Que hace el jugador en esta vuelta
+C 0xb977 caida: 0 no, 1 cayendo, 2 en el suelo
+C 0xb97a cayendo
+C 0xb97f en el suelo
+C 0xb984 0 en carrera, 2 cruzada la meta, 3 premios
+C 0xb987 0 y 1: en carrera
+C 0xb991 2: cruzada la meta
+C 0xb996 3: los premios
+L 0xb99c se_va_por_la_derecha Cruzada la meta, el caballo sigue solo
+C 0xb99c sigue galopando
+C 0xb99f X del caballo
+C 0xb9a2 4 pixeles por vuelta
+C 0xb9a4 X del caballo
+C 0xb9a7 todavia se ve
+C 0xb9a8 fuera: escondido
+C 0xb9aa Y del caballo
+C 0xb9ad y a los premios
+C 0xb9af 0 en carrera, 2 cruzada la meta, 3 premios
+L 0xb9b3 en_carrera
+C 0xb9b3 demostracion
+C 0xb9b7 en la demostracion se mira si pulsan para jugar
+C 0xb9ba saltando
+C 0xb9be saltando
+C 0xb9c0 la zancada
+C 0xb9c3 el salto o el latigo
+C 0xb9c6 y cambiar de calle
+L 0xb9ca saltando
+C 0xb9ca el siguiente paso del salto
+C 0xb9cf por donde va el salto
+L 0xb9d2 paso_del_salto
+C 0xb9d2 por donde va el salto
+C 0xb9d5 el dibujo
+C 0xb9d6 dibujo del caballo
+C 0xb9da su parte de altura, con signo
+C 0xb9de Y del caballo
+C 0xb9e2 y con el signo cambiado
+C 0xb9e5 altura a la que va
+C 0xb9e8 se suma a la altura a la que va
+C 0xb9e9 altura a la que va
+C 0xb9ec por donde va el salto
+C 0xb9f2 el salto acaba en 0xFF
+C 0xb9f5 en el suelo: vuelve la zancada
+C 0xb9f7 dibujo del caballo
+C 0xb9fb a cero: saltando
+C 0xb9fe altura a la que va
+C 0xba01 donde esta el borde de delante del obstaculo
+C 0xba04 aun no lo ha alcanzado: ha caido antes
+C 0xba09 y el de detras
+C 0xba0c los cascos de atras, 4 pixeles antes
+C 0xba0e ha caido mas alla del borde de detras?
+C 0xba10 si: lo ha pasado
+C 0xba12 no: ha caido dentro, 32 menos de velocidad
+C 0xba17 el chapoteo
+C 0xba19 canal B
+C 0xba1e 16 vueltas sin ruido de cascos
+C 0xba20 vueltas sin ruido de cascos
+C 0xba23 obstaculo juzgado
+C 0xba25 obstaculo ya juzgado
+C 0xba28 la salpicadura en vez de los puntos
+C 0xba2a salpicadura en vez de puntos
+C 0xba2d en la X del caballo
+C 0xba30 X del cartel
+C 0xba33 y en su Y
+C 0xba36 Y del cartel
+C 0xba39 el dibujo de la salpicadura
+C 0xba3b dibujo del cartel
+C 0xba3e blanca
+C 0xba40 color del cartel
+C 0xba45 hay cartel de puntos
+C 0xba48 20 vueltas
+C 0xba4a vueltas de salpicadura
+L 0xba4e lo_ha_pasado
+C 0xba4e obstaculo juzgado
+C 0xba50 obstaculo ya juzgado
+C 0xba53 caer frena 24 puntos
+C 0xba58 lo ha rozado, o ha saltado tarde?
+C 0xba5c entonces no hay puntos
+C 0xba5d se ensenian los puntos
+C 0xba5f hay cartel de puntos
+C 0xba62 un poco mas alla del borde de detras
+C 0xba67 X del cartel
+C 0xba6a el dibujo de los que valen
+C 0xba6d dibujo del cartel
+C 0xba70 en su color
+C 0xba73 color del cartel
+C 0xba76 linea 103
+C 0xba78 Y del cartel
+C 0xba7c a cero: salpicadura en vez de puntos
+C 0xba7f obstaculos pasados limpiamente
+C 0xba84 29?
+C 0xba88 los puntos suenan
+C 0xba8a canal B
+C 0xba8f los de este obstaculo
+L 0xba97 veintinueve_limpios
+C 0xba97 1000 en BCD: con el cero de la derecha, 10000 puntos
+C 0xba9d el dibujo de 10000
+C 0xba9f dibujo del cartel
+C 0xbaa2 y otra musiquilla
+C 0xbaa4 canal B
+L 0xbaaa ha_caido_antes
+L 0xbab0 frena_a Le quita A a la velocidad, sin bajar de 0
+C 0xbab1 la velocidad
+C 0xbab7 el sonido 0x00: un casco
+L 0xbab9 guarda_frenado
+C 0xbab9 a cero: la velocidad
+L 0xbabd cayendo La caida, un paso cada 4 vueltas
+C 0xbabd vueltas hasta el paso siguiente
+C 0xbac0 cuenta atras
+C 0xbac2 cuatro vueltas por paso
+C 0xbac4 cada paso tiene su sonido, del 2 en adelante
+C 0xbac9 canal B
+C 0xbace paso de la caida
+C 0xbad2 paso de la caida
+C 0xbad5 los cuatro primeros pasos
+L 0xbadd jinete_por_tabla
+C 0xbadd del 5 al 15 el jinete va por tabla
+C 0xbae1 y ya esta: el caballo no se mueve mas
+L 0xbae5 rodando
+C 0xbae5 justo en el 16
+C 0xbae9 lo que ha bajado el caballo
+C 0xbaec y lo alto que iba
+C 0xbaed la altura de la que cae
+C 0xbaf1 lo que le queda al jinete hasta el suelo
+C 0xbaf3 lo que le queda por bajar al jinete
+C 0xbaf6 si es impar, un pixel ya
+C 0xbaf8 par: de dos en dos
+C 0xbafa caida: Y del jinete
+C 0xbafe lo que le queda por bajar al jinete
+L 0xbb02 baja_al_jinete
+C 0xbb02 lo que le queda por bajar al jinete
+C 0xbb08 caida: Y del jinete
+C 0xbb0b dos pixeles por paso
+C 0xbb0d lo que le queda por bajar al jinete
+C 0xbb10 dos menos
+L 0xbb15 en_el_suelo_ya
+C 0xbb15 el golpe
+C 0xbb17 canal B
+C 0xbb1c estado 2: en el suelo
+C 0xbb1e caida: 0 no, 1 cayendo, 2 en el suelo
+C 0xbb21 a contar tres segundos
+C 0xbb24 a cero: la cuenta de cuadros
+C 0xbb27 cada caida cuesta 8 de fuerza
+C 0xbb2c la fuerza
+C 0xbb2f sin bajar de 0
+C 0xbb32 a cero: la fuerza
+L 0xbb35 pinta_y_sale
+L 0xbb39 en_el_suelo Tres segundos, y a montar otra vez o se acabo
+C 0xbb39 la cuenta de cuadros
+C 0xbb3c 180 cuadros
+C 0xbb3f compara con la cuenta de cuadros
+C 0xbb43 demostracion
+C 0xbb47 en la demostracion, al titulo
+C 0xbb4a quita el obstaculo que hubiera
+C 0xbb50 y vuelve a pintar la hierba
+C 0xbb54 ya no esta caido
+C 0xbb57 saltando
+C 0xbb5a altura a la que va
+C 0xbb5d la velocidad del latigazo
+C 0xbb60 la velocidad
+C 0xbb63 hay obstaculo a la vista
+C 0xbb67 pasa al siguiente obstaculo: no hay que repetir el salto
+C 0xbb6a tiempo agotado
+C 0xbb6e se han pasado los 500 segundos: fin
+C 0xbb71 la fuerza
+C 0xbb75 sin fuerza: fin
+C 0xbb78 caballos de reserva
+C 0xbb7c sin caballos de reserva: fin
+C 0xbb7f uno menos
+C 0xbb80 caballos de reserva
+C 0xbb88 dibujo del caballo
+C 0xbb8b sale en la calle de arriba
+C 0xbb8d Y del caballo
+C 0xbb90 32 vueltas sin chocar con nadie
+C 0xbb92 vueltas sin chocar
+C 0xbb96 a cero: el cartel FIGHT tiene que sonar
+C 0xbb99 una vuelta sin ruido de cascos
+C 0xbb9b vueltas sin ruido de cascos
+C 0xbb9e quedaban unos puntos en pantalla?
+C 0xbba2 no
+C 0xbba3 si: el cartel FIGHT con la cara del caballo
+C 0xbba5 dibujo del cartel
+C 0xbba8 linea 95
+C 0xbbaa Y del cartel
+C 0xbbad y que suene
+C 0xbbaf el cartel FIGHT tiene que sonar
+L 0xbbb3 primeros_pasos Los pasos 1 a 4: el caballo cae y el jinete sale despedido
+C 0xbbbd paso 3 y 4
+C 0xbbc0 un cuarto de la altura
+C 0xbbc1 caida: Y del caballo
+C 0xbbc4 baja
+C 0xbbc5 caida: Y del caballo
+C 0xbbc9 el resto
+C 0xbbcc y un pixel mas mientras quede resto
+C 0xbbd0 el resto
+C 0xbbd5 caida: Y del caballo
+L 0xbbd8 empuja
+C 0xbbd8 caida: X del caballo
+C 0xbbdb el caballo resbala 3 pixeles
+C 0xbbdd a la derecha
+C 0xbbe0 caida: X del jinete
+C 0xbbe3 el jinete, 2
+C 0xbbe5 dos pixeles
+C 0xbbe8 caida: Y del jinete
+C 0xbbeb y sube 2
+C 0xbbed hacia arriba
+L 0xbbf1 paso_1
+C 0xbbf1 el caballo baja un cuarto de lo que habia subido
+C 0xbbf5 caida: Y del caballo
+C 0xbbf8 baja
+C 0xbbf9 caida: Y del caballo
+C 0xbbfd lo que lleva bajado
+C 0xbc00 y se apunta
+C 0xbc01 lo que ha bajado
+C 0xbc05 el resto
+C 0xbc08 queda resto?
+C 0xbc0c el resto
+C 0xbc0f un pixel del resto
+C 0xbc11 caida: Y del caballo
+C 0xbc16 lo que ha bajado
+L 0xbc19 resbala
+C 0xbc19 caida: X del caballo
+C 0xbc1e caida: X del caballo
+L 0xbc22 paso_2 Igual, y aparece el jinete
+C 0xbc22 lo que baja por paso
+C 0xbc26 caida: Y del caballo
+C 0xbc2a caida: Y del caballo
+C 0xbc2e lo que ha bajado
+C 0xbc32 lo que ha bajado
+C 0xbc36 el resto
+C 0xbc3d el resto
+C 0xbc42 caida: Y del caballo
+C 0xbc47 lo que ha bajado
+L 0xbc4a sale_el_jinete
+C 0xbc4a caida: X del caballo
+C 0xbc4f caida: X del caballo
+C 0xbc52 a partir del sitio del caballo
+C 0xbc55 8 pixeles delante del caballo
+C 0xbc57 caida: X del jinete
+C 0xbc5a caida: Y del caballo
+C 0xbc5d y 4 mas arriba
+C 0xbc5f caida: Y del jinete
+L 0xbc63 vuelo_del_jinete Los pasos 5 a 15, por tabla: X, Y
+C 0xbc63 desde el paso 5
+C 0xbc65 dos bytes por paso
+C 0xbc69 la tabla
+C 0xbc6d caida: X del jinete
+C 0xbc70 X
+C 0xbc71 caida: X del jinete
+C 0xbc75 caida: Y del jinete
+C 0xbc78 Y
+C 0xbc79 caida: Y del jinete
+L 0xbc7d boton El boton salta si hay un obstaculo a la vista, y si no, es un latigazo
+C 0xbc7d demostracion
+C 0xbc81 la demostracion salta sola
+C 0xbc88 pulsado
+C 0xbc8a vueltas de empuje del latigazo
+C 0xbc8e el empuje del ultimo latigazo ha acabado
+C 0xbc90 vueltas de empuje del latigazo
+C 0xbc93 mientras dura, la velocidad no baja
+C 0xbc96 la velocidad
+L 0xbc9a boton_pulsado
+C 0xbc9a hay obstaculo a la vista
+C 0xbc9e con obstaculo a la vista: saltar
+C 0xbca0 sin el, latigo: cansa 220
+C 0xbca6 se suma al cansancio
+C 0xbca7 cansancio acumulado
+C 0xbcaa 4 vueltas
+C 0xbcac vueltas de empuje del latigazo
+C 0xbcaf la velocidad
+C 0xbcb2 8 puntos mas de velocidad
+C 0xbcb8 95 como mucho
+L 0xbcba guarda_empuje
+C 0xbcba la velocidad
+C 0xbcbd la velocidad del latigazo
+L 0xbcc1 salta
+C 0xbcc1 saltando
+C 0xbcc5 ya esta saltando
+C 0xbcc6 obstaculo ya juzgado
+C 0xbcca ya ha juzgado este obstaculo: un solo salto por cada uno
+C 0xbccb la velocidad entre 8
+C 0xbcd4 menos 5: por debajo de 40 no salta
+C 0xbcda 64 bytes por salto
+C 0xbce0 el salto que toca: siete, cada uno mas alto
+C 0xbce3 el principio de ese salto
+C 0xbce4 por donde va el salto
+C 0xbce9 saltando
+C 0xbcec de entrada, sin puntos
+C 0xbcee este salto no da puntos
+C 0xbcf1 hay obstaculo a la vista
+C 0xbcf8 borde de delante del obstaculo
+C 0xbcfb el obstaculo esta ya a menos de 128?
+C 0xbcfd si: ha saltado tarde, sin puntos
+C 0xbd01 no: ha saltado con sitio y puede puntuar
+L 0xbd07 salta_la_demo Salta en cinco metros fijos, a 13 metros (10 en el ultimo) del punto en que asoma cada uno de los cinco primeros obstaculos
+C 0xbd07 el metro de la carrera
+C 0xbd0a 548 metros
+C 0xbd13 688
+C 0xbd1c 818
+C 0xbd25 938
+C 0xbd2e 1095, solo 10 metros. Despues ya no salta mas
+L 0xbd38 cambia_de_calle Arriba y abajo, si va a mas de 16
+C 0xbd38 saltando
+C 0xbd3c en el aire no
+C 0xbd3d la velocidad
+C 0xbd42 parado no
+C 0xbd46 dos pixeles
+C 0xbd48 Y del caballo
+C 0xbd4c Y del caballo
+C 0xbd4f Y del caballo
+C 0xbd52 se ha salido por arriba?
+C 0xbd56 o por abajo?
+L 0xbd59 fuera_de_la_pista
+C 0xbd59 fuera de la pista: al suelo
+L 0xbd5c mira_choque Entre los dos bordes del obstaculo hay que ir lo bastante alto
+C 0xbd5c caida: 0 no, 1 cayendo, 2 en el suelo
+C 0xbd60 ya caido
+C 0xbd61 hay obstaculo a la vista
+C 0xbd66 borde de delante del obstaculo
+C 0xbd6a el obstaculo aun no ha llegado al caballo
+C 0xbd6d el ancho de la zona
+C 0xbd73 ya la ha pasado
+C 0xbd74 lo alto que hay que ir
+C 0xbd78 lo alto que va
+C 0xbd7c llega de sobra
+C 0xbd7d los pixeles que le faltan
+C 0xbd7f de 5 en adelante, al suelo
+C 0xbd84 de 1 a 4 lo roza: 8 menos de velocidad, en cada vuelta
+C 0xbd89 y no da puntos
+C 0xbd8b este salto no da puntos
+C 0xbd90 24 vueltas sin ruido de cascos
+C 0xbd93 el ruido de las ramas
+C 0xbd95 canal B
+L 0xbd9b al_suelo Empieza la caida
+C 0xbd9d caida: 0 no, 1 cayendo, 2 en el suelo
+C 0xbda1 a cero: lo que ha bajado
+C 0xbda4 el caballo, donde estaba
+C 0xbda7 caida: X del caballo
+C 0xbdaa Y del caballo
+C 0xbdad caida: Y del caballo
+C 0xbdb0 desde lo alto que iba
+C 0xbdb3 la altura de la que cae
+C 0xbdb6 un cuarto por paso
+C 0xbdba lo que baja por paso
+C 0xbdbd y el resto
+C 0xbdc2 el resto
+C 0xbdc5 el jinete, escondido
+C 0xbdc7 caida: Y del jinete
+C 0xbdcb a cero: paso de la caida
+C 0xbdce parado
+C 0xbdd1 el primer paso, ya
+C 0xbdd3 vueltas hasta el paso siguiente
+L 0xbdd7 se_abre_en_la_curva En las curvas el caballo se va hacia abajo solo
+C 0xbdd7 la velocidad
+C 0xbdda parado no
+C 0xbddd vueltas hasta abrirse otro poco
+C 0xbde0 cada tantas vueltas
+C 0xbde3 lo que se abre en este
+C 0xbde6 lo que se va
+C 0xbde7 Y del caballo
+C 0xbdeb Y del caballo
+C 0xbdee cuanto mas corre, mas a menudo
+C 0xbdf1 entre 16
+C 0xbe00 el tiempo
+C 0xbe01 la espera hasta la proxima
+L 0xbe04 mira_tramo
+C 0xbe04 el metro de la carrera
+C 0xbe07 el siguiente cambio
+C 0xbe0e aun no
+C 0xbe0f pasa al tramo siguiente
+C 0xbe1b el metro
+C 0xbe1e el metro, byte alto
+C 0xbe21 metro del siguiente tramo
+C 0xbe24 el tipo de curva que empieza
+C 0xbe2a los pixeles de cada tipo
+C 0xbe2d los pixeles
+C 0xbe2f lo que se abre en este
+C 0xbe32 y se apunta el que viene
+C 0xbe35 tipo del tramo que viene
+C 0xbe38 por donde va la lista de tramos
+L 0xbe3d galopa La zancada, y el ruido de los cascos en tres de sus dibujos
+C 0xbe40 dibujo del caballo
+C 0xbe43 las tres veces que un casco pisa
+L 0xbe4e un_casco
+C 0xbe4e el casco ya ha sonado
+C 0xbe52 ya ha sonado con este dibujo
+C 0xbe53 vueltas sin ruido de cascos
+C 0xbe57 callado por un salto o un roce
+C 0xbe58 el sonido 0, por el canal A
+C 0xbe5a canal A
+C 0xbe61 el casco ya ha sonado
+L 0xbe65 zancada
+C 0xbe65 la velocidad
+C 0xbe6a parado no se mueve
+C 0xbe6b vueltas que le quedan al dibujo
+C 0xbe6f todavia no toca
+C 0xbe71 a cero: el casco ya ha sonado
+C 0xbe74 dibujo del caballo
+C 0xbe77 el dibujo siguiente
+C 0xbe79 siete, de 0x80 a 0x98
+L 0xbe7f guarda_dibujo
+C 0xbe7f dibujo del caballo
+C 0xbe82 cuanto mas corre, menos dura cada dibujo
+C 0xbe85 entre 16
+C 0xbe94 las vueltas
+C 0xbe95 vueltas que le quedan al dibujo
+L 0xbe99 arriba_o_abajo A = -1 si se pulsa arriba (A, cursor o mando), 1 si abajo (Z), 0 si nada
+C 0xbe99 demostracion
+C 0xbea4 la fila 2 del teclado
+C 0xbea9 la A
+L 0xbeb0 mira_cursor_arriba
+C 0xbeb0 el bit 0 es arriba
+L 0xbeb7 mira_z
+C 0xbeb7 la fila 5
+C 0xbebc la Z
+L 0xbec3 mira_cursor_abajo
+C 0xbec3 el bit 1 es abajo
+L 0xbecb nada_en_la_demo
+C 0xbecb nadie toca las direcciones
+L 0xbece boton_nuevo A = 0xFF si el boton acaba de pulsarse. En la demostracion, pulsarlo empieza una partida
+C 0xbece demostracion
+C 0xbed5 la barra espaciadora
+C 0xbedd el boton 1 del mando
+C 0xbee6 suelto
+L 0xbeea apretado
+C 0xbeea ya estaba apretado antes?
+C 0xbef0 el boton estaba apretado
+C 0xbef4 si: no cuenta
+L 0xbef6 boton_en_la_demo
+L 0xbf09 a_jugar
+C 0xbf09 vuelve el sonido
+C 0xbf0a a cero: mudo
+C 0xbf0d ya no es la demostracion
+C 0xbf10 a la eleccion de calle, sin volver de esta llamada: la pila se pone de nuevo alli
+L 0xbf13 cuenta_el_puesto Cuantos rivales van por detras, y de ahi el puesto
+C 0xbf13 donde va el jugador
+C 0xbf16 dieciseisavos de metro
+C 0xbf19 39 rivales
+C 0xbf1b se empieza por el puesto 40
+L 0xbf21 otro_puesto
+C 0xbf21 9: va por delante
+C 0xbf25 donde va el
+C 0xbf28 su metro, byte alto
+C 0xbf32 8: va por detras
+C 0xbf36 un puesto menos
+L 0xbf39 mismo_metro
+C 0xbf39 los dieciseisavos deciden
+C 0xbf40 delante (9) o detras (8)
+L 0xbf45 siguiente_puesto
+C 0xbf45 20 bytes por rival
+C 0xbf4c 0 en carrera, 2 cruzada la meta, 3 premios
+C 0xbf4f cruzada la meta, el puesto ya no cambia
+C 0xbf53 40 menos los que van por detras
+C 0xbf54 el puesto
+L 0xbf57 pinta_el_puesto
+C 0xbf57 el puesto
+L 0xbf5e mueve_rivales Los 39 rivales
+L 0xbf64 otro_rival
+C 0xbf64 quedan
+C 0xbf65 este
+C 0xbf69 20 bytes
+C 0xbf6e los 39
+L 0xbf71 mueve_un_rival IX: su ficha de 20 bytes
+C 0xbf71 delante (9) o detras (8)
+C 0xbf75 no hay
+C 0xbf76 su metro
+C 0xbf79 su metro, byte alto
+C 0xbf7c su velocidad de ahora
+C 0xbf7f entre 8: dieciseisavos de metro por vuelta
+C 0xbf82 entre 8
+C 0xbf87 dieciseisavos
+C 0xbf8a un metro entero?
+C 0xbf90 y el metro siguiente
+L 0xbf91 guarda_sitio_del_rival
+C 0xbf91 dieciseisavos
+C 0xbf94 su metro
+C 0xbf97 su metro, byte alto
+C 0xbf9a el metro en el que cambia algo para el
+C 0xbf9d ese metro, byte alto
+C 0xbfa3 todavia no ha llegado
+C 0xbfa5 la lista de los rivales
+C 0xbfa8 la lista, byte alto
+C 0xbfab IY apunta a la entrada siguiente de su lista
+C 0xbfae el tipo del que acaba de alcanzar
+C 0xbfb1 con el bit 7 es una curva; sin el, un obstaculo
+C 0xbfb5 el metro siguiente
+C 0xbfb6 byte alto
+C 0xbfbb el metro del cambio que viene
+C 0xbfbe ese metro, byte alto
+C 0xbfc1 por donde va su lista
+C 0xbfc4 la lista, byte alto
+C 0xbfc7 el tipo de curva
+C 0xbfcc los pixeles de cada tipo
+C 0xbfd1 lo que se abre en ella
+C 0xbfd4 cada 3 vueltas
+C 0xbfd8 0 se abre, 1 corrige, 2 aguanta
+L 0xbfde salta_el_rival
+C 0xbfde los rivales saltan siempre con el salto mas alto, y nunca fallan
+C 0xbfe1 por donde va el salto
+C 0xbfe4 el salto, byte alto
+C 0xbfe7 saltando
+C 0xbfeb el metro del cambio que viene
+C 0xbff1 por donde va su lista
+C 0xbff4 la lista, byte alto
+C 0xbff7 el metro del cambio que viene
+C 0xbffa y se guarda
+L 0xbffd en_el_aire
+C 0xbffd saltando
+C 0xc003 el paso del salto
+C 0xc006 el salto, byte alto
+C 0xc009 el dibujo
+C 0xc00a su dibujo
+C 0xc00e y lo que sube o baja
+C 0xc00f su Y
+C 0xc012 su Y
+C 0xc016 por donde va el salto
+C 0xc019 el salto, byte alto
+C 0xc01c 0xFF: se acabo
+C 0xc021 saltando
+L 0xc025 salta_a_pintarlo
+L 0xc027 en_el_suelo_el_rival
+L 0xc02d se_ve_el_rival
+C 0xc02d el sitio del jugador, en dieciseisavos (24 bits)
+C 0xc031 por 16
+C 0xc03a mas la parte fina
+C 0xc040 y el del rival, igual
+C 0xc043 su metro, byte alto
+C 0xc047 por 16
+C 0xc050 dieciseisavos
+C 0xc056 255 mas, para que la resta no salga negativa si va detras
+C 0xc05b el byte de mas arriba
+C 0xc060 la diferencia
+C 0xc064 mas de 255 por detras: no se ve
+C 0xc065 lejisimos por delante
+C 0xc067 hasta 544 (272 pixeles)
+C 0xc06d amarillo
+C 0xc071 una vuelta entera por delante?
+C 0xc074 57600 dieciseisavos: 3600 metros
+C 0xc07f el que lleva una vuelta de ventaja se ve en rojo
+L 0xc081 a_pixeles
+C 0xc081 entre 2: pixeles
+C 0xc086 los primeros 16, con el bit 7 del color
+C 0xc08e que resta 32 a la X
+L 0xc096 dentro_de_la_pantalla
+L 0xc09b pon_rival_en_la_lista
+C 0xc09b final de la lista de sprites
+C 0xc09e su Y
+C 0xc0a3 su X
+C 0xc0a5 su dibujo
+C 0xc0ac final de la lista de sprites
+C 0xc0af sprites en la lista
+C 0xc0b2 un sprite mas
+C 0xc0b3 recien montado no se choca
+C 0xc0b7 ni saltando
+C 0xc0bb ni caido
+C 0xc0c0 ni si salta el rival
+C 0xc0c4 a la altura del caballo del jugador: X entre 98 y 125
+C 0xc0cb y en la misma calle
+C 0xc0ce su Y
+C 0xc0d1 a menos de 3 pixeles por debajo...
+C 0xc0d6 ...o por encima: al suelo el jugador; al rival no le pasa nada
+L 0xc0dc rival_en_la_curva Se abre hacia abajo, y cada tanto corrige hacia arriba
+C 0xc0dc lo que se abre en la curva
+C 0xc0e0 no hay curva
+C 0xc0e1 0 se abre, 1 corrige, 2 aguanta
+C 0xc0e4 1: corrigiendo
+C 0xc0e8 2: aguantando
+C 0xc0ea su Y
+C 0xc0ed muy arriba: todavia no corrige
+C 0xc0f1 muy abajo: ya
+C 0xc0f9 un numero de 0 a 15 sacado de R
+C 0xc0fb si no, una vez de cada ocho
+C 0xc0ff lo que se abre en la curva
+C 0xc102 en las curvas cerradas espera menos
+L 0xc10a espera_al_azar
+L 0xc10f empieza_espera
+C 0xc10f cuenta de la correccion
+C 0xc112 0 se abre, 1 corrige, 2 aguanta
+L 0xc118 corrige
+C 0xc118 los pixeles que le quedan por subir
+C 0xc11d 0 se abre, 1 corrige, 2 aguanta
+L 0xc123 sube_uno
+C 0xc123 su Y
+C 0xc126 sin salirse por arriba
+C 0xc12a su Y
+L 0xc12d no_sube
+L 0xc12e aguanta
+C 0xc12e cuenta de la correccion
+C 0xc133 lo que se abre en la curva
+C 0xc136 cuanto sube: mas en las curvas cerradas
+L 0xc13e cuanto_corrige
+C 0xc13e su Y
+C 0xc141 y 10 mas si va por debajo de 80
+L 0xc149 mas_azar
+C 0xc149 de 0 a 15 mas
+C 0xc14e cuenta de la correccion
+C 0xc151 a corregir
+L 0xc155 se_abre
+C 0xc155 una vez cada 3 vueltas
+C 0xc159 cuenta de tres
+C 0xc15d su Y
+C 0xc160 lo que se abre en esta curva
+C 0xc163 sin salirse por abajo
+L 0xc169 guarda_y_del_rival
+C 0xc169 su Y
+L 0xc16d zancada_del_rival La misma del jugador, a su velocidad
+C 0xc16d su velocidad
+C 0xc173 vueltas que le quedan al dibujo
+C 0xc177 su dibujo
+C 0xc17a el dibujo siguiente
+C 0xc17c siete dibujos
+L 0xc182 guarda_dibujo_rival
+C 0xc182 su dibujo
+C 0xc185 su velocidad
+C 0xc188 la velocidad entre 16
+C 0xc195 las vueltas de cada dibujo
+C 0xc196 vueltas que le quedan al dibujo
+L 0xc19a velocidad_del_rival Cada poco, una velocidad nueva al azar cerca de la que lleva
+C 0xc19a vueltas hasta cambiar de velocidad
+C 0xc19d todavia no
+C 0xc19e el metro entre 256 elige la fila de la tabla
+C 0xc1a1 dos bytes por fila
+C 0xc1ab de 0 a 15 vueltas mas lo que diga la tabla
+C 0xc1ae cada cuanto cambia de velocidad
+C 0xc1b1 vueltas hasta cambiar de velocidad
+C 0xc1b4 lo que se abre en la curva
+C 0xc1b7 100 como mucho
+C 0xc1bb en las curvas cerradas
+C 0xc1bd 80
+L 0xc1bf nueva_velocidad
+C 0xc1c3 su metro, byte alto
+C 0xc1c6 pasados 6656 metros, el final
+C 0xc1cb hasta ahi, de -8 a 7
+L 0xc1cf en_el_final
+C 0xc1cf en el final los que van detras pierden un punto menos que los que van delante (8 o 9)
+L 0xc1d2 suma_la_tabla
+C 0xc1d2 y en el final la tabla suma uno mas
+C 0xc1d5 su velocidad
+C 0xc1d8 de 64 para arriba
+L 0xc1e0 no_pasa_del_tope
+C 0xc1e0 pasa del tope?
+L 0xc1e5 guarda_velocidad_rival
+C 0xc1e5 su velocidad
+L 0xc1e9 pinta_puntos Los puntos y el record, que sube con ellos
+C 0xc1e9 los puntos, en BCD
+C 0xc1ec columna 6, fila 0
+C 0xc1f0 los puntos
+C 0xc1f3 el record
+C 0xc1f6 los puntos, en BCD
+C 0xc1fc los puntos no lo pasan
+C 0xc1fe el record nuevo son estos puntos
+C 0xc201 el record, en BCD
+L 0xc20a pinta_record
+C 0xc20a el record, en BCD
+C 0xc20d columna 21, fila 0
+C 0xc211 y el record
+L 0xc215 compara_bcd Los tres bytes de DE contra los de HL: acarreo si DE es menor
+C 0xc215 el primer byte, el de mas peso
+C 0xc217 distintos: ya se sabe
+C 0xc21a el segundo
+C 0xc21f el tercero
+L 0xc222 suma_puntos Suma a los puntos los cuatro digitos BCD de DE
+C 0xc222 empieza por el byte de la derecha
+C 0xc227 en BCD
+C 0xc22a el acarreo pasa a los millares
+C 0xc22f y a las centenas de millar
+C 0xc234 los pinta
+C 0xc237 el caballo de regalo ya se ha dado?
+C 0xc23c 10000 puntos
+C 0xc23f los puntos del caballo de regalo
+C 0xc245 todavia no
+C 0xc246 caballos de reserva
+C 0xc249 un caballo mas
+C 0xc24d y su musiquilla
+C 0xc24f canal B
+C 0xc256 solo uno por partida
+L 0xc25a pinta_puntos_ganados El cartel de los puntos, que se queda atras con el obstaculo
+C 0xc25a hay cartel de puntos
+C 0xc25e nada que ensenar
+C 0xc25f salpicadura en vez de puntos
+C 0xc263 es la salpicadura
+C 0xc266 pixeles que corre la pantalla en esta vuelta
+C 0xc26a X del cartel
+C 0xc26d corre con la pantalla
+C 0xc26e X del cartel
+C 0xc273 ha pasado de 0: el truco de los 32 pixeles
+C 0xc275 X del cartel
+C 0xc278 ya estaba saliendo?
+C 0xc27f color del cartel
+C 0xc282 bit 7 del color
+C 0xc284 color del cartel
+C 0xc287 estado 2
+C 0xc289 hay cartel de puntos
+L 0xc28e cartel_fuera
+C 0xc28f a cero: hay cartel de puntos
+L 0xc293 pon_cartel
+C 0xc293 un sprite mas en la lista
+C 0xc296 Y del cartel
+C 0xc29b X del cartel
+C 0xc2a0 dibujo del cartel
+C 0xc2a5 color del cartel
+C 0xc2aa final de la lista de sprites
+C 0xc2ad sprites en la lista
+C 0xc2b1 el cartel FIGHT tiene que sonar
+C 0xc2b5 el cartel FIGHT suena una sola vez
+C 0xc2b7 a cero: el cartel FIGHT tiene que sonar
+C 0xc2ba el sonido 0x22, por el canal B
+C 0xc2bc el sonido 0x22: el cartel FIGHT
+L 0xc2c2 salpica La salpicadura alterna dos dibujos durante 20 vueltas
+C 0xc2c2 vueltas de salpicadura
+C 0xc2c8 se acabo
+C 0xc2c9 a cero: hay cartel de puntos
+C 0xc2ce Y del cartel
+L 0xc2d3 sigue_salpicando
+C 0xc2d3 corre con la pantalla
+C 0xc2d7 X del cartel
+C 0xc2db X del cartel
+C 0xc2de cada 4 vueltas...
+C 0xc2e3 un bit
+C 0xc2e5 ...cambia entre 0x70 y 0x74
+C 0xc2e9 dibujo del cartel
+L 0xc2ef cansancio Correr y dar latigazos gastan la fuerza; a cero, al suelo
+C 0xc2ef 0 en carrera, 2 cruzada la meta, 3 premios
+C 0xc2f4 cruzada la meta ya no
+C 0xc2f5 la velocidad
+C 0xc2f8 la velocidad entre 16 en cada vuelta
+C 0xc303 se acumula
+C 0xc308 cansancio acumulado
+C 0xc30b cada 1000...
+C 0xc30f se ha llegado?
+C 0xc312 cansancio acumulado
+C 0xc315 la fuerza
+C 0xc318 ...un punto menos de fuerza
+C 0xc319 la fuerza
+C 0xc31f la fuerza
+C 0xc323 todavia le queda
+C 0xc324 sin fuerza se cae, y al levantarse se acaba la partida
+L 0xc328 mira_meta
+C 0xc328 el metro de la carrera
+C 0xc32b 7205 metros: asoma la meta
+C 0xc333 la meta esta a la vista
+C 0xc337 ya se ve
+C 0xc338 dieciseisavos de metro
+C 0xc33f a 248 menos lo recorrido
+C 0xc344 la meta esta a la vista
+L 0xc348 mira_llegada
+C 0xc348 0 en carrera, 2 cruzada la meta, 3 premios
+C 0xc34d ya ha llegado
+C 0xc34e 7220 metros
+C 0xc355 estado 2: fuera de juego, corre solo
+C 0xc357 0 en carrera, 2 cruzada la meta, 3 premios
+L 0xc35b pinta_meta El poste de la meta: seis sprites
+C 0xc35b la meta esta a la vista
+C 0xc35f no se ve
+C 0xc360 pixeles que corre la pantalla en esta vuelta
+C 0xc364 X de la meta
+C 0xc367 corre con la pantalla
+C 0xc36a ha salido
+C 0xc36b a cero: la meta esta a la vista
+C 0xc36e los 15 sprites de los postes
+L 0xc376 borra_meta
+L 0xc37f meta_a_la_vista
+C 0xc37f X de la meta
+C 0xc383 desde la linea 24
+C 0xc385 los 15 sprites de los postes
+C 0xc388 cinco tramos
+L 0xc38a otro_tramo_de_meta
+C 0xc38e el dibujo de una barra
+C 0xc391 verde claro
+C 0xc39e y el pie
+C 0xc3a3 a la pantalla
+L 0xc3a7 manda_meta
+C 0xc3a7 los sprites de los postes de los obstaculos: aqui ya no queda ninguno
+L 0xc3b3 reparte_calles Los siete primeros rivales y el jugador, cada uno en su cajon
+C 0xc3b7 ocho calles
+C 0xc3b9 la primera en la linea 18
+C 0xc3bb calle 1
+L 0xc3bd otra_calle
+C 0xc3bd la que ha tocado al jugador?
+C 0xc3c4 si: para el
+L 0xc3c9 calle_del_rival
+C 0xc3c9 su Y
+L 0xc3d3 siguiente_calle
+C 0xc3d4 11 lineas por calle
+C 0xc3d8 las ocho
+L 0xc3db prepara_entrada Los ocho caballos que entran andando en los cajones
+L 0xc3e6 otro_que_entra
+C 0xc3e6 andando
+C 0xc3ea su Y
+C 0xc3ee cada uno sale de un sitio al azar
+C 0xc3f2 de 0 a 28
+C 0xc3f4 su X mas 64
+C 0xc3fa y con un dibujo al azar de los cuatro del paso
+C 0xc3fc de 0xC8 a 0xD4
+C 0xc3fe su dibujo
+C 0xc401 amarillo
+C 0xc40c la calle del jugador
+C 0xc411 por 6
+C 0xc412 por 6
+C 0xc417 los ocho que entran en los cajones
+C 0xc41f a el, en blanco
+L 0xc422 entran_en_los_cajones Hasta que los ocho estan en su sitio
+C 0xc423 a cero: ya estan todos en los cajones
+L 0xc429 otro_cuadro_de_entrada
+C 0xc42a lista de sprites vacia
+C 0xc42d la lista de sprites
+C 0xc430 final de la lista de sprites
+C 0xc433 los caballos
+C 0xc436 los cajones
+C 0xc439 y a la pantalla
+C 0xc43f un paso cada 10 cuadros
+L 0xc442 espera_entrada
+C 0xc442 mientras, se mira el boton, para que cuente como apretado
+C 0xc445 la cuenta de cuadros
+C 0xc448 10 cuadros
+C 0xc450 han llegado todos?
+L 0xc457 mueve_los_que_entran
+L 0xc462 otro_a_la_lista
+C 0xc465 cuenta los que siguen andando
+C 0xc46a final de la lista de sprites
+C 0xc46d Y
+C 0xc472 X
+C 0xc477 dibujo
+C 0xc47c color
+C 0xc481 final de la lista de sprites
+C 0xc484 sprites en la lista
+C 0xc48e quedan
+C 0xc48f todos dentro
+C 0xc491 ya estan todos en los cajones
+L 0xc495 anda_uno Cuatro pixeles por paso
+C 0xc495 andando
+C 0xc499 ya esta en su sitio
+C 0xc49a su X mas 64
+C 0xc49d adelante
+C 0xc49f su X mas 64
+C 0xc4a2 ha llegado
+C 0xc4a6 X = 112: donde va el caballo toda la carrera
+C 0xc4aa andando
+L 0xc4af todavia_anda
+C 0xc4af la X de verdad es esta menos 64
+C 0xc4b1 aun fuera de la pantalla
+C 0xc4b3 la X que se manda
+C 0xc4b6 su color
+L 0xc4ba dibujo_del_paso
+C 0xc4ba su dibujo
+C 0xc4bd el siguiente de los cuatro del paso
+L 0xc4c5 guarda_paso
+C 0xc4c5 su dibujo
+L 0xc4c9 entrando
+C 0xc4c9 con el bit 7 del color puede asomar por la izquierda
+C 0xc4cf la X que se manda
+C 0xc4d3 ni asi se ve
+C 0xc4d6 la X que se manda
+L 0xc4db prepara_rivales Velocidad y primer metro de cada uno
+L 0xc4e1 otro_rival_nuevo
+C 0xc4e6 dibujos 0x02 en adelante, tercio 0
+L 0xc4ee prepara_rival
+C 0xc4ee delante (9) o detras (8)
+C 0xc4f5 dentro de 1 a 32 vueltas cambia de velocidad
+C 0xc4f6 vueltas hasta cambiar de velocidad
+C 0xc4fc y empieza entre 64 y 95
+C 0xc4fe su velocidad
+C 0xc501 su metro
+C 0xc504 su metro, byte alto
+C 0xc507 la lista de obstaculos y curvas
+L 0xc50b busca_su_metro
+C 0xc50e el metro
+C 0xc511 el metro, byte alto
+C 0xc515 en el metro 0, la primera entrada
+C 0xc517 busca la primera que tiene por delante
+C 0xc51f 4 bytes por entrada
+L 0xc523 apunta_su_metro
+C 0xc523 el metro del cambio que viene
+C 0xc526 ese metro, byte alto
+C 0xc52f y la que sigue
+C 0xc530 por donde va su lista
+C 0xc533 la lista, byte alto
+L 0xc537 pantalla_limpia Modo grafico 2, y dibujos y colores a cero
+C 0xc537 los siete primeros registros del VDP
+C 0xc53c siete
+L 0xc53e otro_registro
+C 0xc548 los 6144 bytes de dibujos
+C 0xc553 y los de colores
+C 0xc559 blanco sobre transparente
+L 0xc567 dibuja_texto Pone en la VRAM las letras de un texto como dibujos seguidos desde L, y el color
+L 0xc569 otra_letra
+C 0xc569 la letra
+C 0xc56a 0xFF: se acabo
+C 0xc573 los dos punteros
+C 0xc575 letra siguiente
+C 0xc576 y dibujo siguiente
+L 0xc579 color_del_texto
+C 0xc57b IX se queda en el texto siguiente
+C 0xc57f el color
+L 0xc582 dibuja_letra La letra A en el dibujo HL
+C 0xc582 8 bytes por dibujo
+C 0xc587 por 8
+C 0xc58c el alfabeto del juego
+C 0xc590 8 bytes
+C 0xc593 a la VRAM
+L 0xc597 colorea C dibujos desde HL, del color A
+C 0xc597 por 8
+C 0xc59a la tabla de colores
+C 0xc5a0 8 bytes por dibujo
+L 0xc5aa pinta_seguidos B casillas seguidas desde la columna H, fila L, con los dibujos A, A+1...
+L 0xc5ad otra_casilla
+C 0xc5b2 el dibujo siguiente
+L 0xc5b7 pinta_uno Una casilla
+L 0xc5c0 pinta_numero Cuatro cifras de DE en la columna H, fila L, sin ceros a la izquierda
+C 0xc5c3 el puerto del VDP, de la BIOS
+C 0xc5c9 dos escrituras en el puerto de ordenes
+C 0xc5cd bit 6: para escribir
+C 0xc5d2 el puerto de datos
+C 0xc5d5 sin acarreo guardado: todavia no ha salido ninguna cifra
+C 0xc5d6 los millares
+C 0xc5dc las centenas
+C 0xc5e2 las decenas
+C 0xc5e8 las unidades salen siempre
+L 0xc5ec una_cifra
+L 0xc5ed resta_otra
+C 0xc5ed cuantas veces cabe
+C 0xc5ef no cabe
+C 0xc5f1 una mas
+L 0xc5f4 ya_no_cabe
+C 0xc5f4 deshace la ultima resta
+C 0xc5f6 ya ha salido alguna: esta tambien, aunque sea 0
+C 0xc5fc un cero a la izquierda se deja en blanco
+L 0xc601 hay_cifra
+C 0xc602 desde aqui, todas
+L 0xc603 escribe_cifra
+L 0xc607 letras_de_carrera Los letreros del marcador y de la carrera, en los tres tercios de la pantalla
+C 0xc607 tercio de arriba
+C 0xc610 el del medio
+C 0xc619 y otros para el de abajo
+L 0xc623 letras_de_eleccion Las letras de la pantalla de elegir la calle, y las cifras grandes
+C 0xc63e a los dibujos 0x72 a 0x81 del tercio del medio
+C 0xc641 las cifras del 1 al 8, de dos casillas de alto
+C 0xc644 128 bytes
+C 0xc64a colores del 0x72 en adelante, tercio 1
+L 0xc656 letras_del_titulo Las del titulo, y el rotulo CHAMPIONS
+C 0xc671 el rotulo: 128 casillas
+C 0xc674 dibujos 0x3D en adelante, tercio 0
+C 0xc677 1024 bytes
+C 0xc680 dibujos 0x3D en adelante, tercio 1
+C 0xc683 1024 bytes
+C 0xc689 en rojo oscuro
+C 0xc694 colores del 0x3D en adelante, tercio 1
+L 0xc6a0 letras_de_instrucciones
+C 0xc6a0 los tres tercios, porque en modo grafico 2 cada uno tiene sus dibujos
+C 0xc6a9 el del medio
+C 0xc6b2 y el de abajo
+L 0xc6bc dibuja_lista La lista de textos de IX en el tercio H
+C 0xc6bc cuantos son
+L 0xc6c1 otro_texto
+C 0xc6c3 el primer dibujo
+C 0xc6c6 cuantos se colorean
+C 0xc6c9 el color
+C 0xc6d2 donde empiezan las letras
+C 0xc6d5 dibuja y colorea
+C 0xc6da el siguiente texto
+L 0xc6dd dibujos_de_carrera Todos los graficos de la carrera, a la VRAM
+C 0xc6dd los arboles
+C 0xc6e0 dibujos 0x80 en adelante, tercio 0
+C 0xc6e3 512 bytes
+C 0xc6ec dibujos 0x80 en adelante, tercio 1
+C 0xc6ef 512 bytes
+C 0xc6f5 colores del 0x80 en adelante, tercio 0
+C 0xc6fb verde claro
+C 0xc700 colores del 0x80 en adelante, tercio 1
+C 0xc70b los obstaculos y la hierba
+C 0xc70e dibujos 0xC0 en adelante, tercio 0
+C 0xc711 408 bytes
+C 0xc71a dibujos 0xC0 en adelante, tercio 1
+C 0xc71d 408 bytes
+C 0xc723 con sus colores, uno por linea
+C 0xc726 colores del 0xC0 en adelante, tercio 0
+C 0xc729 408 bytes
+C 0xc732 colores del 0xC0 en adelante, tercio 1
+C 0xc735 408 bytes
+C 0xc73b el plano del circuito, y 12 dibujos mas que son sprites y no salen
+C 0xc73e dibujos 0x80 en adelante, tercio 2
+C 0xc741 576 bytes
+C 0xc747 colores del 0x80 en adelante, tercio 2
+C 0xc74d gris
+C 0xc752 la herradura
+C 0xc755 dibujos 0xC8 en adelante, tercio 2
+C 0xc758 256 bytes
+C 0xc75e colores del 0xC8 en adelante, tercio 2
+C 0xc764 amarillo oscuro
+C 0xc769 el logotipo de PONYCA
+C 0xc76c dibujos 0xE8 en adelante, tercio 2
+C 0xc76f 144 bytes
+C 0xc775 colores del 0xE8 en adelante, tercio 2
+C 0xc77b rojo claro
+C 0xc780 las barras de la fuerza
+C 0xc783 dibujos 0x6E en adelante, tercio 2
+C 0xc786 72 bytes
+C 0xc78c colores del 0x6E en adelante, tercio 2
+C 0xc792 rojo claro sobre negro
+C 0xc797 y las mismas para la velocidad
+C 0xc79a dibujos 0x77 en adelante, tercio 2
+C 0xc79d 72 bytes
+C 0xc7a3 colores del 0x77 en adelante, tercio 2
+C 0xc7a9 amarillo oscuro sobre azul oscuro
+C 0xc7ae las cifras grandes y el caracter "puesto"
+C 0xc7b1 dibujos 0x1D en adelante, tercio 2
+C 0xc7b4 208 bytes
+C 0xc7ba colores del 0x1D en adelante, tercio 2
+C 0xc7c0 blanco
+C 0xc7c5 los sprites 0x00 a 0x7F
+C 0xc7cb 1024 bytes
+C 0xc7d1 y los 0x80 a 0xFF
+C 0xc7d7 1024 bytes
+C 0xc7da pantalla en negro
+C 0xc7e0 la pista
+L 0xc7e7 pinta_plano El plano del circuito, 10 x 6 casillas abajo a la izquierda
+C 0xc7e7 columna 0, fila 16
+C 0xc7ee dibujos seguidos desde el 0x80
+C 0xc7f0 lo que falta hasta la fila siguiente
+L 0xc7f5 otra_fila_del_plano
+L 0xc7f7 otra_del_plano
+C 0xc7f7 una casilla
+C 0xc7fc el dibujo siguiente
+C 0xc800 a la fila siguiente
+L 0xc805 pinta_herradura La herradura del puesto, 8 x 5 casillas
+C 0xc805 columna 24, fila 16
+C 0xc80c sus casillas
+L 0xc811 otra_fila_de_herradura
+L 0xc813 otra_de_herradura
+C 0xc813 su casilla
+C 0xc81c 24 mas: la fila siguiente
+L 0xc825 pinta_ponyca El logotipo de PONYCA, 6 x 3, debajo de la herradura
+C 0xc825 columna 25, fila 21
+L 0xc831 otra_fila_de_ponyca
+L 0xc833 otra_de_ponyca
+C 0xc833 su casilla
+C 0xc83c 26 mas: la fila siguiente
+L 0xc845 manda_sprite Los cuatro bytes del sprite A: E = Y, D = X, B = dibujo, C = color
+C 0xc849 4 bytes por sprite
+C 0xc84a la tabla de atributos empieza en 0x1B00
+C 0xc85e una espera, para el VDP
+C 0xc862 Y
+C 0xc867 X
+C 0xc86c dibujo
+C 0xc871 color
+L 0xc875 pinta_letreros Los letreros fijos del marcador
+C 0xc875 columna 1
+C 0xc877 fila 0
+C 0xc879 "SCORE"
+C 0xc880 columna 13
+C 0xc882 fila 0
+C 0xc884 "HI-SCORE"
+C 0xc88b columna 11
+C 0xc88d fila 16
+C 0xc88f "POWER"
+C 0xc896 columna 11
+C 0xc898 fila 19
+C 0xc89a "SPEED"
+C 0xc8a1 columna 11
+C 0xc8a3 fila 22
+C 0xc8a5 "TIME"
+C 0xc8ac columna 1
+C 0xc8ae fila 22
+C 0xc8b0 "REST"
+C 0xc8b7 columna 9
+C 0xc8b9 fila 22
+C 0xc8bb "m"
+C 0xc8c0 columna 16
+C 0xc8c2 fila 22
+C 0xc8c4 "  0.0"
+L 0xc8cc borra_pantalla Todas las casillas con el dibujo 0xFF, que esta vacio
+L 0xc8d8 sitio HL = casilla de la columna H, fila L
+C 0xc8dc 32 casillas por fila
+C 0xc8dd por 32
+C 0xc8e1 la tabla de casillas empieza en 0x1800
+C 0xc8e3 mas la columna
+L 0xc8e6 pinta_puesto_kanji El caracter "puesto" (cuatro casillas), a la derecha del numero
+C 0xc8ed arriba a la izquierda
+C 0xc8f3 arriba a la derecha
+C 0xc8f8 la fila de abajo
+C 0xc8fc abajo a la izquierda
+C 0xc902 abajo a la derecha
+L 0xc908 pinta_puesto El numero del puesto, dos cifras grandes
+C 0xc90f el puesto
+L 0xc914 otra_decena
+C 0xc914 quedan diez o mas?
+C 0xc918 una decena mas
+C 0xc919 menos diez
+L 0xc91d dos_cifras
+C 0xc920 sin decenas
+C 0xc922 un hueco en vez de un cero
+L 0xc924 pinta_las_dos
+L 0xc92d cifra_grande Una cifra de dos casillas de alto
+C 0xc92e dos dibujos por cifra
+C 0xc92f mas el primer dibujo de las cifras
+C 0xc935 la mitad de abajo, en la fila siguiente
+L 0xc940 pinta_fuerza La barra de la fuerza
+C 0xc944 lo que mide
+C 0xc947 sus dibujos empiezan en el 0x6E
+L 0xc94d pinta_velocidad La barra de la velocidad
+C 0xc951 la velocidad
+C 0xc954 y los de esta en el 0x77
+L 0xc95a pinta_barra 12 casillas de 8 pasos cada una
+C 0xc95a el sitio
+C 0xc95e el puerto del VDP
+C 0xc964 la direccion, en dos escrituras
+C 0xc96e 12 casillas
+L 0xc970 otra_de_la_barra
+C 0xc971 8 o mas: casilla llena
+C 0xc973 menos de 8: la ultima con algo
+C 0xc975 las que quedan para la siguiente
+C 0xc978 llena
+L 0xc97c ultima_de_la_barra
+L 0xc97e pon_barra
+C 0xc97e A pasos de 0 a 8, mas el primer dibujo
+C 0xc97f a la pantalla
+L 0xc984 pinta_tiempo Segundos y decimas
+C 0xc984 0 en carrera, 2 cruzada la meta, 3 premios
+C 0xc989 cruzada la meta se queda parado
+C 0xc98a sin que entre la interrupcion entre medias
+C 0xc98b segundos
+C 0xc98f decimas
+C 0xc993 una copia, para el premio
+C 0xc997 las decimas
+C 0xc9a1 decimas, copia
+C 0xc9a4 columna 20, fila 22
+L 0xc9af pinta_reservas Los caballos de reserva, tres como mucho
+C 0xc9b6 las que quedan
+C 0xc9ba una de mas, porque se resta antes de mirar
+L 0xc9bd otra_reserva
+C 0xc9bd el dibujo del caballo
+C 0xc9bf quedan?
+C 0xc9c3 no: hueco
+L 0xc9c5 pon_reserva
+L 0xc9cc pinta_pista La pista vacia: filas 3 a 13 con el dibujo 0xC0
+C 0xc9cc fila 3
+C 0xc9cf once filas
+L 0xc9d8 esconde_postes
+C 0xc9d8 sprites 16 a 30
+L 0xc9e0 esconde_poste_n
+L 0xc9e9 pinta_bcd Seis cifras: cinco de los tres bytes BCD de DE y un 0 fijo detras
+C 0xc9f1 la direccion
+C 0xc9fc sin ceros a la izquierda
+C 0xc9ff solo la cifra baja del primero
+C 0xca03 la cifra alta del segundo
+C 0xca07 y la baja
+C 0xca0c la alta del tercero
+C 0xca10 y la baja
+C 0xca14 la ultima siempre es 0: los puntos se guardan entre 10
+L 0xca18 cifra_alta
+C 0xca18 las cuatro de arriba, abajo
+L 0xca1c cifra_baja
+C 0xca1e ya ha salido alguna?
+C 0xca22 un cero a la izquierda
+L 0xca29 saca_cifra
+L 0xca2c hueco
+L 0xca30 cifra_de_calle El numero de calle, en grande
+C 0xca35 las cifras grandes de esta pantalla empiezan en el 0x72
+C 0xca3c la mitad de abajo
+L 0xca45 empieza_todo Una sola vez, al cargar
+C 0xca45 la pila, justo debajo del juego
+C 0xca49 la musica y los sonidos, apagados
+C 0xca4c la musica esta sonando
+C 0xca4f efecto del canal A en marcha
+C 0xca52 record ya puesto
+C 0xca55 efecto del canal B en marcha
+C 0xca58 un tercer efecto que no existe
+C 0xca5b mudo: es la demostracion
+C 0xca5d mudo
+C 0xca60 demostracion
+C 0xca63 el record, en BCD
+C 0xca67 el record: 00 10 00 en BCD, que en pantalla son 10000
+C 0xca68 BC, DE y A se cargan aqui con lo que sea: nadie usa el resultado
+C 0xca72 el 1 del 10
+C 0xca77 ni un sprite
+C 0xca7a los puntos que dan un caballo de regalo: 10000
+C 0xca85 pone la interrupcion del juego
+C 0xca86 su rutina
+C 0xca89 en el gancho H.TIMI de la BIOS, que se llama en cada cuadro
+C 0xca8c un jp
+C 0xca92 al titulo
+L 0xca95 partida_nueva Todo a cero, elegir calle, la salida y la carrera. Tambien la usa la demostracion
+C 0xca9b en la demostracion, el primer latigazo ya
+C 0xca9d cuenta de la demostracion
+C 0xcaa1 a cero: el cartel FIGHT tiene que sonar
+C 0xcaa4 obstaculos pasados limpiamente
+C 0xcaa7 tiempo agotado
+C 0xcaaa obstaculo ya juzgado
+C 0xcaad vueltas de empuje del latigazo
+C 0xcab0 musica permitida
+C 0xcab3 la musica esta sonando
+C 0xcab6 canal del efecto pedido
+C 0xcab9 hay cartel de puntos
+C 0xcabc pixeles que corre la pantalla en esta vuelta
+C 0xcabf paso de los arboles, de 0 a 31
+C 0xcac2 paso fino, de 0 a 7
+C 0xcac5 segunda vuelta
+C 0xcac8 matas de hierba
+C 0xcacb dieciseisavos de metro
+C 0xcace hay obstaculo a la vista
+C 0xcad1 metro 0
+C 0xcad4 a cero: el metro de la carrera
+C 0xcad9 a cero: nadie la lee
+C 0xcade vueltas que le quedan al dibujo
+C 0xcae1 el recorrido: 30 obstaculos
+C 0xcae4 por donde va el recorrido
+C 0xcaea el metro de la carrera
+C 0xcaed el metro de la ultima vez
+C 0xcaf1 a cero: metros de sobra
+C 0xcaf4 el primer punto del plano
+C 0xcaf7 el punto del plano
+C 0xcafc cuenta del parpadeo
+C 0xcb00 a cero: encendido o apagado
+C 0xcb03 la primera mata de hierba, dentro de 38 pixeles
+C 0xcb05 pixeles hasta la proxima mata
+C 0xcb08 puesto 40
+C 0xcb0a el puesto
+C 0xcb0d la fuerza: 96
+C 0xcb0f la fuerza
+C 0xcb15 a cero: cansancio acumulado
+C 0xcb1b a cero: metros desde los ultimos 10 puntos
+C 0xcb1f a cero: la velocidad
+C 0xcb22 vueltas desde la ultima pulsacion
+C 0xcb25 la meta esta a la vista
+C 0xcb2a cuenta para frenar
+C 0xcb2d los cajones, en X = 120
+C 0xcb2f X de los cajones
+C 0xcb32 cerrados
+C 0xcb34 su dibujo
+C 0xcb39 su estado
+C 0xcb3c azules
+C 0xcb3e su color
+C 0xcb42 a cero: 0 en carrera, 2 cruzada la meta, 3 premios
+C 0xcb45 el primer dibujo del galope
+C 0xcb47 dibujo del caballo
+C 0xcb4a el caballo del jugador va siempre en X = 112
+C 0xcb4c X del caballo
+C 0xcb50 a cero: saltando
+C 0xcb53 altura a la que va
+C 0xcb56 caida: 0 no, 1 cayendo, 2 en el suelo
+C 0xcb59 0 en carrera, 2 cruzada la meta, 3 premios
+C 0xcb5c dos caballos de reserva
+C 0xcb5e caballos de reserva
+C 0xcb61 los tramos de curva
+C 0xcb64 por donde va la lista de tramos
+C 0xcb6a a cero: metro del siguiente tramo
+C 0xcb6e a cero: tipo del tramo que viene
+C 0xcb71 lo que se abre en este
+C 0xcb74 los 39 rivales
+C 0xcb77 a su sitio en la memoria
+C 0xcb7a 39 fichas de 20 bytes
+C 0xcb7f y sus velocidades al azar
+C 0xcb82 los puntos, a cero
+C 0xcb88 caballo de regalo ya dado
+C 0xcb8e una calle al azar
+C 0xcb92 la calle del jugador
+C 0xcb95 si no es la demostracion...
+C 0xcb99 ...la elige el jugador
+C 0xcb9f los graficos
+C 0xcba2 y cada parte del marcador
+C 0xcbc6 demostracion
+C 0xcbca en la demostracion, GAME OVER encima
+C 0xcbcd el cartel <- YOU, a la altura de su calle
+C 0xcbd2 por 11
+C 0xcbdb X = 136
+C 0xcbdd el dibujo de <- YOU
+C 0xcbdf blanco
+C 0xcbe1 sprite 16
+C 0xcbe6 entran los caballos
+C 0xcbe9 cada uno en su calle
+C 0xcbee musica permitida
+C 0xcbf1 la llamada de la salida
+L 0xcbf7 parpadea_ready Mientras suena la musica, READY ! se enciende y se apaga
+C 0xcbf7 columna 22
+C 0xcbf9 fila 8
+C 0xcbfb "READY !"
+C 0xcc05 a cero: la cuenta de cuadros
+L 0xcc08 espera_encendido
+C 0xcc0b la cuenta de cuadros
+C 0xcc0e 10 cuadros
+C 0xcc16 columna 22
+C 0xcc18 fila 8
+C 0xcc1a huecos
+C 0xcc21 la musica esta sonando
+C 0xcc2a a cero: la cuenta de cuadros
+L 0xcc2d espera_apagado
+C 0xcc30 la cuenta de cuadros
+C 0xcc33 10 cuadros
+L 0xcc3d se_abren_los_cajones
+C 0xcc3d esconde el cartel <- YOU
+C 0xcc50 a cero: la cuenta de cuadros
+L 0xcc53 espera_la_salida
+C 0xcc56 la cuenta de cuadros
+C 0xcc59 20 cuadros
+C 0xcc62 a cero: musica permitida
+C 0xcc65 se abren
+C 0xcc67 canal B
+C 0xcc6e vueltas sin ruido de cascos
+C 0xcc71 a correr
+L 0xcc74 pinta_premio Cuatro cifras BCD de DE y un 0 detras
+C 0xcc77 sin ceros a la izquierda
+C 0xcc7a la primera cifra
+C 0xcc7e la segunda
+C 0xcc82 la tercera
+C 0xcc86 y la cuarta
+C 0xcc89 el 0 fijo
+L 0xcc8f cifra_alta_del_premio
+L 0xcc93 cifra_del_premio
+C 0xcc93 una cifra
+C 0xcc95 ya ha salido alguna?
+L 0xcca0 saca_cifra_del_premio
+C 0xcca0 las cifras de la carrera empiezan en el 0x23
+L 0xcca5 siguiente_sitio
+L 0xcca7 borra_letrero B casillas vacias desde la columna H, fila L
+L 0xccaa otra_vacia
+L 0xccb3 esconde_sprites Los 32, debajo de la pantalla
+L 0xccbb esconde_otro
+L 0xccc4 a_correr El reloj a cero y el bucle de la carrera
+C 0xccc4 sin interrupciones mientras se toca el reloj
+C 0xccc8 a cero: segundos
+C 0xcccc a cero: decimas
+C 0xcccf una decima cada 6 cuadros
+C 0xccd1 cuadros para la proxima decima
+C 0xccd6 nadie la lee
+C 0xccda a cero: tiempo agotado
+C 0xccde los cajones, abiertos
+C 0xcce0 su dibujo
+L 0xcce3 bucle_de_carrera Una vuelta de la carrera. Casi siempre gasta dos cuadros: espera a la interrupcion y pintar no cabe en uno
+C 0xcce3 la lista de sprites, vacia
+C 0xcce4 a cero: sprites en la lista
+C 0xcce7 la lista de sprites
+C 0xccea final de la lista de sprites
+C 0xcced el latigo
+C 0xccf0 la curva
+C 0xccf3 los rivales
+C 0xccf6 el jugador
+C 0xccfc de la velocidad a los pixeles por vuelta
+C 0xccff la velocidad entre 16...
+C 0xcd03 ...y a tope, 6 en vez de 5
+L 0xcd05 pixeles_por_cuadro
+C 0xcd0d pixeles que corre la pantalla en esta vuelta
+C 0xcd10 paso fino, de 0 a 7
+C 0xcd14 pixeles que corre la pantalla en esta vuelta
+C 0xcd17 el paso fino de las casillas
+C 0xcd19 de 0 a 7
+C 0xcd1b paso fino, de 0 a 7
+C 0xcd1f y las columnas enteras
+C 0xcd25 columnas enteras que ha corrido
+C 0xcd28 pixeles que corre la pantalla en esta vuelta
+C 0xcd2b medio pixel es un dieciseisavo de metro
+C 0xcd2d dieciseisavos de metro
+C 0xcd31 dieciseisavos de metro
+C 0xcd34 16: un metro
+C 0xcd38 dieciseisavos de metro
+C 0xcd3b el metro de la carrera
+C 0xcd3e un metro mas
+C 0xcd3f el metro de la carrera
+C 0xcd42 metros desde los ultimos 10 puntos
+C 0xcd45 y otra cuenta para los puntos
+C 0xcd46 metros desde los ultimos 10 puntos
+C 0xcd49 cada 100 metros
+C 0xcd54 a cero: metros desde los ultimos 10 puntos
+C 0xcd57 10 puntos
+L 0xcd5d cuentas_atras
+C 0xcd5d las vueltas sin chocar
+C 0xcd64 vueltas sin chocar
+L 0xcd67 cuenta_cascos
+C 0xcd67 y las vueltas sin ruido de cascos
+C 0xcd6e vueltas sin ruido de cascos
+L 0xcd71 espera_el_cuadro
+C 0xcd71 el obstaculo se mueve antes de esperar
+C 0xcd74 a esperar la interrupcion
+C 0xcd75 a cero: ha pasado un cuadro
+L 0xcd78 espera_interrupcion
+C 0xcd78 ha pasado un cuadro
+C 0xcd7e y todo lo de la pantalla justo despues: los arboles
+C 0xcd81 el obstaculo
+C 0xcd84 mira si sale otro
+C 0xcd87 el cartel de los puntos
+C 0xcd8a la hierba
+C 0xcd93 los cajones
+C 0xcd96 los sprites
+C 0xcd99 la meta
+C 0xcd9f el choque
+C 0xcda2 lo que falta
+C 0xcda5 la marca del plano
+C 0xcda8 para que la vuelta dure lo mismo con obstaculo y sin el
+C 0xcdab la fuerza
+C 0xcdae el reloj
+C 0xcdb1 y el puesto
+C 0xcdb4 demostracion
+C 0xcdb8 en la demostracion, GAME OVER
+C 0xcdbb se han pasado los 500 segundos?
+C 0xcdc1 caida: 0 no, 1 cayendo, 2 en el suelo
+C 0xcdc5 si: al suelo
+L 0xcdc8 otra_vuelta
+L 0xcdcb pinta_game_over
+C 0xcdcb columna 11
+C 0xcdcd fila 8
+C 0xcdcf "GAME  OVER"
+L 0xcdd7 fin_de_partida GAME OVER, y vuelta al titulo
+C 0xcdda columna 11
+C 0xcddc fila 8
+C 0xcdde "GAME  OVER"
+C 0xcde5 si ha terminado la carrera no hay musica
+C 0xcdee musica permitida
+C 0xcdf1 la del final
+L 0xcdf7 espera_fin
+C 0xcdfa a cero: la cuenta de cuadros
+L 0xcdfd espera_320
+C 0xcdfd demostracion
+C 0xce04 la cuenta de cuadros
+C 0xce07 320 cuadros
+C 0xce0f el titulo y la demostracion, mudos
+C 0xce11 demostracion
+C 0xce14 mudo
+L 0xce1a interrupcion En cada cuadro: el reloj, las cuentas de cuadros y el sonido
+C 0xce1a avisa al bucle
+C 0xce1c el bucle lo esta esperando
+C 0xce1f la cuenta de los cuadros de espera
+C 0xce23 la cuenta de cuadros
+C 0xce26 y otra
+C 0xce2a la otra cuenta de cuadros
+C 0xce2d los segundos
+C 0xce30 las decimas
+C 0xce34 cada 6 cuadros
+C 0xce38 cuadros para la proxima decima
+C 0xce3f vuelve a contar 6
+C 0xce42 tiempo agotado
+C 0xce45 parado al acabarse el tiempo
+C 0xce48 una decima mas
+C 0xce4a diez: un segundo
+L 0xce51 guarda_reloj
+C 0xce52 decimas
+C 0xce55 segundos
+C 0xce59 500 segundos
+C 0xce60 se acabo el tiempo
+C 0xce62 tiempo agotado
+L 0xce65 suena_y_record
+C 0xce65 los efectos y la musica
+C 0xce68 la primera vez...
+C 0xce6f record ya puesto
+C 0xce72 ...pone el record a 10000 otra vez
+L 0xce7e quita_interrupcion Quitaria el gancho. No la llama nadie: ninguna instruccion ni ninguna palabra del fichero dice 0xCE7E
+C 0xce7f un ret
+L 0xce86 manda_a_vram B bytes de HL a la direccion DE de la VRAM
+C 0xce90 bit 6: para escribir
+C 0xce95 una espera para el VDP
+L 0xce99 otro_byte
+C 0xce9b la VRAM no admite un byte cada menos de 29 ciclos
+L 0xcea0 iguala_el_tiempo Gasta lo que no se ha gastado pintando el obstaculo
+C 0xcea0 hay obstaculo a la vista
+C 0xcea4 34 vueltas si no hay obstaculo
+C 0xcea8 columnas del obstaculo que se ven
+C 0xceac o ninguna si no se ve
+C 0xceae columnas por 11 filas
+C 0xceb4 entre 2
+C 0xceb7 44 menos eso
+L 0xcebb gasta
+L 0xcebc gasta_una
+C 0xcebc escribe siempre en la ultima casilla de la pantalla, un hueco sobre otro
+L 0xcec7 mueve_arboles Las dos filas de arboles, arriba y abajo, 32 pasos de un pixel
+C 0xcec7 paso de los arboles, de 0 a 31
+C 0xcecd pixeles que corre la pantalla en esta vuelta
+C 0xced1 vuelve a empezar cada 32
+C 0xced3 paso de los arboles, de 0 a 31
+C 0xced9 64 bytes por paso
+C 0xcedf las casillas de los 32 pasos
+C 0xcee3 filas 1 y 2
+C 0xceed y 14 y 15: las mismas
+L 0xcef6 mueve_hierba Corre las matas de hierba y quita la que ha salido
+C 0xcef6 matas de hierba
+C 0xcefa no hay
+C 0xcefe las columnas que ha corrido la pantalla
+C 0xcf02 pares fila, columna
+L 0xcf08 otra_mata
+C 0xcf08 su columna
+C 0xcf0b lo que haya corrido
+C 0xcf0c su columna
+C 0xcf0f dentro
+C 0xcf13 asoma por la izquierda
+C 0xcf17 esta ya ha salido
+L 0xcf19 siguiente_mata
+C 0xcf20 todas dentro
+C 0xcf21 quita la primera, que es la mas vieja
+C 0xcf24 las matas de hierba: fila y columna
+C 0xcf2c matas de hierba
+C 0xcf2f una menos
+L 0xcf31 pinta_hierba
+C 0xcf31 matas de hierba
+L 0xcf3b otra_mata_a_pintar
+C 0xcf3c la fila
+C 0xcf3f la columna
+L 0xcf4d pinta_mata Cuatro casillas, lo que quepa
+C 0xcf4d desde la primera casilla
+C 0xcf51 columna negativa?
+C 0xcf55 lo que se salta por la izquierda
+C 0xcf5a y lo que queda
+L 0xcf60 mata_por_la_derecha
+C 0xcf64 caben 4?
+L 0xcf6a ancho_de_mata
+L 0xcf6b pinta_la_mata
+C 0xcf6f el paso fino elige el dibujo
+C 0xcf72 cuatro casillas por paso
+C 0xcf78 ocho pasos de cuatro casillas
+L 0xcf81 siembra_hierba Una mata nueva, a veces
+C 0xcf81 pixeles hasta la proxima mata
+C 0xcf85 toca?
+C 0xcf87 pixeles que corre la pantalla en esta vuelta
+C 0xcf8b pixeles hasta la proxima mata
+C 0xcf8f todavia no
+L 0xcf93 guarda_espera_hierba
+C 0xcf93 a cero: pixeles hasta la proxima mata
+L 0xcf97 mira_si_cabe_hierba
+C 0xcf97 lo que falta para el obstaculo
+C 0xcf9a el metro de la carrera
+C 0xcfa1 menos de 5 metros: no, que no se pisen
+C 0xcfa8 hay obstaculo a la vista
+C 0xcfae y si hay uno en la pantalla
+C 0xcfb1 que ya haya entrado bastante
+L 0xcfb4 mete_mata
+C 0xcfb4 matas de hierba
+C 0xcfb7 seis como mucho
+C 0xcfba cinco veces de cada dieciseis, no
+C 0xcfc0 en una fila al azar, de la 3 a la 13
+C 0xcfc3 de la 3 a la 13
+C 0xcfc6 matas de hierba
+C 0xcfcc dos bytes por mata
+C 0xcfcd las matas de hierba: fila y columna
+C 0xcfd3 columna 31
+C 0xcfd5 matas de hierba
+C 0xcfd9 y a esperar 38 pixeles
+C 0xcfdb pixeles hasta la proxima mata
+L 0xcfdf sonido Los efectos y la musica, una vez por cuadro
+L 0xcfe6 empieza_musica HL: el texto de la melodia, con las voces separadas por comas
+C 0xcfe6 corta los efectos
+C 0xcfe7 a cero: efecto del canal A en marcha
+C 0xcfea efecto del canal B en marcha
+C 0xcfed un tercer efecto que no existe
+C 0xcff0 calla el PSG
+C 0xcff3 y deja las tres voces como nuevas
+C 0xcff6 voces apagadas: todas menos la primera
+C 0xcff8 donde empieza la primera
+C 0xcffb hay una coma?
+C 0xd001 la voz B
+C 0xd004 si: la segunda tambien suena
+C 0xd00c la voz C
+C 0xd00f y la tercera
+L 0xd011 voces_listas
+C 0xd012 voces acabadas
+C 0xd016 mudo en la demostracion
+C 0xd01b registro 7: que tonos y ruidos se abren
+C 0xd020 a sonar
+C 0xd022 la musica esta sonando
+L 0xd026 musica Un cuadro de las tres voces
+C 0xd026 musica permitida
+C 0xd02a no hay musica
+C 0xd02b la musica esta sonando
+C 0xd030 la voz A
+C 0xd035 canal 0
+C 0xd038 su bit
+C 0xd03a su bit
+C 0xd03d voces acabadas
+C 0xd040 suena?
+C 0xd04b la B
+C 0xd050 su bit
+C 0xd053 voces acabadas
+C 0xd061 la C
+C 0xd066 su bit
+C 0xd069 voces acabadas
+C 0xd071 voces acabadas
+C 0xd075 mudo
+C 0xd078 mudo si toca
+C 0xd07a registro 7: que tonos y ruidos se abren
+C 0xd07f voces acabadas
+C 0xd082 han acabado las tres
+C 0xd086 a cero: la musica esta sonando
+L 0xd08d voz IX: su ficha. Cuando se acaba la nota, lee lo siguiente del texto
+C 0xd08d cuadros que le quedan a la nota
+C 0xd090 los cuadros, byte alto
+C 0xd093 lo que le queda a la nota
+C 0xd094 cuadros que le quedan a la nota
+C 0xd097 los cuadros, byte alto
+C 0xd09c sigue
+C 0xd09d por donde va
+C 0xd0a0 el texto
+L 0xd0a3 lee_lo_siguiente
+C 0xd0a4 una nota o una orden?
+C 0xd0a7 ni una cosa ni otra: a ver si es el final (0xD11E)
+C 0xd0aa una orden
+L 0xd0ac nota
+C 0xd0ac un + o un - detras
+C 0xd0b0 la octava
+C 0xd0b4 por 12
+C 0xd0b8 mas la nota
+C 0xd0bb BC
+C 0xd0bd los periodos de las 84 notas
+C 0xd0c1 el volumen
+C 0xd0c4 16: con envolvente
+C 0xd0c6 y entonces hay que volver a dispararla
+C 0xd0c9 el canal
+C 0xd0cc el tono
+C 0xd0cf el volumen
+L 0xd0d2 pon_volumen
+C 0xd0d2 el canal
+C 0xd0d7 y el volumen
+L 0xd0da longitud
+C 0xd0da un numero detras: su longitud
+C 0xd0df si no, la que diga la L
+L 0xd0e2 mira_puntillo
+C 0xd0e2 el caracter que sigue
+C 0xd0e3 un punto
+L 0xd0eb calcula_duracion
+C 0xd0eb longitud por 4
+C 0xd0ee con puntillo se le quita la mitad: la nota dura el doble, no una vez y media
+C 0xd0f1 por donde va el texto
+C 0xd0f4 el texto, byte alto
+C 0xd0f7 el tempo
+C 0xd0fa 65280 entre longitud, por 4 y por el tempo
+C 0xd0fd la cuenta nueva
+C 0xd100 los cuadros, byte alto
+L 0xd104 orden
+C 0xd104 las siete rutinas
+C 0xd107 lo que le quedaba a la busqueda es el numero de la orden
+L 0xd11e fin_de_voz Un 0 o una coma acaban la voz
+C 0xd124 cualquier otra cosa: la voz no avanza y la nota se queda sonando
+L 0xd125 apaga_voz
+C 0xd125 voces acabadas
+C 0xd129 su bit
+C 0xd12c se apunta como acabada
+C 0xd12d voces acabadas
+L 0xd131 orden_r R: silencio
+C 0xd131 volumen 0, y la longitud como en una nota
+L 0xd135 orden_l L: longitud de las notas
+C 0xd138 la longitud
+L 0xd13e orden_o o: la octava
+C 0xd142 la 1 es la 0
+C 0xd143 la octava
+L 0xd14a orden_s S: la forma de la envolvente
+C 0xd14d registro 13
+C 0xd152 desde aqui el volumen lo lleva la envolvente
+L 0xd159 orden_v V: el volumen
+C 0xd15c el volumen
+L 0xd162 orden_t T: el tempo
+C 0xd165 el tempo
+L 0xd16b orden_m M: el periodo de la envolvente
+C 0xd16e registros 11...
+C 0xd174 ...y 12
+L 0xd17d busca_coma Acarreo si la hay antes del final
+C 0xd17d hasta el 0 que acaba el texto
+C 0xd180 una coma
+L 0xd187 hay_coma
+L 0xd189 nota_u_orden Cero si A esta en la lista: con acarreo, una nota; sin el, una orden. BC: cual
+C 0xd189 las doce notas, de la B a la C
+C 0xd18f busca A en la lista
+C 0xd192 encontrada
+C 0xd193 las siete ordenes
+L 0xd1b0 sostenido El + sube medio tono y el - lo baja
+C 0xd1b2 sostenido
+C 0xd1b6 ni + ni -
+C 0xd1b7 medio tono menos
+L 0xd1ba mas_medio_tono
+C 0xd1ba medio tono mas
+L 0xd1bd cifra Acarreo si A es una cifra, y su valor
+C 0xd1bd 0x3A es lo que va detras del 9
+C 0xd1c0 de letra a numero
+C 0xd1c2 menos de 0 tampoco vale
+L 0xd1c4 voces_nuevas Las fichas de las tres voces: octava 4, longitud 4, tempo 100, volumen 12
+C 0xd1c5 las tres seguidas
+C 0xd1c8 el molde
+C 0xd1d0 la segunda
+C 0xd1d8 y la tercera
+L 0xd1ea duracion HL = 65280 / (A x C), en cuadros
+C 0xd1ed el divisor
+C 0xd1ee 65280
+L 0xd1f5 multiplica HL = A x C
+L 0xd1fd otro_bit
+C 0xd1fd bit a bit
+C 0xd201 suma el multiplicando
+L 0xd202 no_suma
+C 0xd203 que se dobla en cada vuelta
+L 0xd208 divide HL entre DE, a base de restas y desplazamientos
+C 0xd209 entre cero no
+L 0xd20e alinea
+C 0xd20e alinea el divisor
+L 0xd216 empieza_division
+L 0xd21c otro_paso
+C 0xd221 cabe?
+C 0xd223 no cabe
+C 0xd227 un uno en el cociente
+L 0xd229 no_cabe
+C 0xd22b el divisor, a la mitad
+L 0xd233 numero_corto Un numero de una o dos cifras en C; acarreo si lo habia
+C 0xd233 las cifras leidas
+C 0xd238 dos cifras como mucho
+L 0xd23a otra_cifra_corta
+C 0xd23a un caracter
+C 0xd23b es una cifra?
+C 0xd240 guardada
+C 0xd242 cuantas van
+L 0xd246 junta_las_dos
+C 0xd248 ninguna
+C 0xd24a las cifras leidas
+C 0xd24d una sola?
+C 0xd254 la primera por 10
+L 0xd257 suma_diez
+L 0xd25d mas_la_segunda
+L 0xd25e guarda_corto
+L 0xd263 numero_largo Un numero de hasta cinco cifras en HL
+C 0xd263 las cifras leidas
+L 0xd26a otra_cifra_larga
+C 0xd26a un caracter
+C 0xd26b es una cifra?
+C 0xd270 guardada
+C 0xd272 cuantas van
+L 0xd276 junta_las_cifras
+C 0xd27a de derecha a izquierda: unidades
+C 0xd280 una sola cifra
+C 0xd282 decenas
+C 0xd28b centenas
+C 0xd294 millares
+C 0xd29d y decenas de millar
+L 0xd2a3 fin_del_numero
+L 0xd2a6 suma_cifra HL = HL + cifra x BC
+C 0xd2a7 la cifra de antes
+L 0xd2aa otra_vez_bc
+C 0xd2ad una vez mas
+L 0xd2b0 cifra_sumada
+L 0xd2b2 pon_tono Los dos registros del tono del canal A
+C 0xd2b3 dos registros por canal
+C 0xd2b5 byte bajo
+C 0xd2bb byte alto
+L 0xd2c0 pon_registro C en el registro A del PSG
+L 0xd2c7 dispara_envolvente Vuelve a escribir la forma, que la hace empezar de nuevo
+C 0xd2ca la que hay puesta
+C 0xd2ce registro 13: la forma de la envolvente
+C 0xd2d0 la misma
+L 0xd2d5 calla_psg Todo apagado y los tres volumenes a 15
+C 0xd2d5 registro 7: ni tonos ni ruido
+L 0xd2de tono_a_cero
+C 0xd2e7 volumen 15
+C 0xd2e9 registro 8: volumen de A
+C 0xd2ee registro 9: volumen de B
+C 0xd2f3 registro 10: volumen de C
+L 0xd2f9 psg_de_efectos Lo mismo, y deja los tres tonos abiertos para los efectos
+C 0xd2f9 registro 7: que tonos y ruidos se abren
+L 0xd302 tono_a_cero_2
+C 0xd304 los registros 0 a 5
+L 0xd30f volumen_a_15
+C 0xd319 mudo
+C 0xd31c tonos si, ruido no
+C 0xd31f registro 7: que tonos y ruidos se abren
+L 0xd3cd pide_efecto El efecto A por el canal C (1 = A, 2 = B)
+C 0xd3d0 dos bytes por efecto
+C 0xd3d1 la tabla de los 35 efectos
+C 0xd3d5 donde empieza
+C 0xd3d9 el efecto pedido
+C 0xd3dc la interrupcion lo recogera
+C 0xd3dd canal del efecto pedido
+L 0xd3e1 efectos Los dos canales de efectos
+C 0xd3e1 canal del efecto pedido
+C 0xd3e5 hay uno pedido
+C 0xd3e8 el canal A
+C 0xd3f1 y el B
+L 0xd3fb recoge_efecto
+C 0xd400 a cero: canal del efecto pedido
+C 0xd406 en marcha, por el canal A
+C 0xd408 efecto del canal A en marcha
+C 0xd40b el efecto pedido
+C 0xd40e el efecto del canal A
+C 0xd411 sin esperar
+C 0xd414 a cero: el efecto del canal A
+L 0xd418 efecto_en_b
+C 0xd41d efecto del canal B en marcha
+C 0xd420 el efecto pedido
+C 0xd423 el efecto del canal B
+C 0xd429 a cero: el efecto del canal B
+L 0xd42d un_efecto IX: su ficha. A: el canal
+C 0xd42e en marcha
+C 0xd432 parado
+C 0xd433 cuadros que le quedan al paso
+C 0xd436 los cuadros, byte alto
+C 0xd43b le toca el paso siguiente
+C 0xd43d un cuadro menos
+C 0xd43e cuadros que le quedan al paso
+C 0xd441 los cuadros, byte alto
+L 0xd445 paso_de_efecto
+C 0xd445 por donde va
+C 0xd448 por donde va, byte alto
+C 0xd44b 0: se acabo
+C 0xd44f en marcha
+C 0xd453 cuadros que le quedan al paso
+C 0xd457 los cuadros, byte alto
+C 0xd45e canal A: tono y ruido fuera
+C 0xd462 canal B
+L 0xd464 cierra_canal
+C 0xd466 lo que hay en el registro 7
+C 0xd469 cierra los dos bits
+C 0xd46b mudo
+C 0xd46e y mudo en la demostracion
+C 0xd470 registro 7: que tonos y ruidos se abren
+L 0xd476 toca_paso
+C 0xd477 el ruido
+C 0xd479 registro 6: el ruido
+C 0xd483 dos registros por canal
+C 0xd486 el tono, byte bajo
+C 0xd48c y el alto
+C 0xd497 el canal A no usa la envolvente...
+C 0xd49b ...y se salta sus bytes
+L 0xd49f envolvente_del_efecto
+C 0xd4a0 registro 11: envolvente, byte bajo
+C 0xd4a7 registro 12: envolvente, byte alto
+L 0xd4ad duracion_del_efecto
+C 0xd4ad cuantos cuadros dura
+C 0xd4ae cuadros que le quedan al paso
+C 0xd4b3 los cuadros, byte alto
+C 0xd4c1 abre tono y ruido del canal A
+C 0xd4c5 bit 1: lleva ruido
+C 0xd4cb no: se cierra
+L 0xd4cd tono_del_efecto
+C 0xd4cd bit 0: lleva tono; en el PSG va al reves
+C 0xd4d5 mudo
+C 0xd4da registro 7: que tonos y ruidos se abren
+C 0xd4df el ultimo byte, la forma, solo la usa el canal B
+C 0xd4e0 por donde va
+C 0xd4e3 por donde va, byte alto
+L 0xd4e7 lo_mismo_en_b
+C 0xd4ec abre tono y ruido del canal B
+L 0xd4f8 tono_del_efecto_b
+C 0xd501 mudo
+C 0xd506 registro 7: que tonos y ruidos se abren
+C 0xd50b la forma de la envolvente
+C 0xd50c registro 13: la forma de la envolvente
+C 0xd512 por donde va
+C 0xd515 por donde va, byte alto
+L 0xd519 psg_de_carrera El canal A a todo volumen y el B con envolvente
+C 0xd519 registro 7: que tonos y ruidos se abren
+C 0xd51b todo cerrado
+C 0xd520 registro 11: envolvente, byte bajo
+C 0xd522 envolvente de un cuadro
+C 0xd527 registro 12: envolvente, byte alto
+C 0xd52e registro 13: la forma de la envolvente
+C 0xd530 forma 0
+C 0xd535 registro 8: volumen de A
+C 0xd537 A al maximo
+C 0xd53c registro 9: volumen de B
+C 0xd53e B con envolvente
+L 0xd958 elige_calle La calle da vueltas del 1 al 8 hasta que se pulsa
+C 0xd95e columna 9
+C 0xd960 fila 3
+C 0xd962 "GRAND NATIONAL"
+C 0xd969 columna 3
+C 0xd96b fila 5
+C 0xd96d "OBSTACLE 30"
+C 0xd974 columna 15
+C 0xd976 fila 5
+C 0xd978 "DISTANCE 7220m"
+C 0xd981 musica permitida
+C 0xd984 la musica
+L 0xd98a espera_musica
+C 0xd98a la musica esta sonando
+C 0xd993 a cero: la cuenta de cuadros
+L 0xd996 espera_letreros
+C 0xd996 la cuenta de cuadros
+C 0xd999 40 cuadros
+C 0xd9a4 columna 6
+C 0xd9a6 fila 9
+C 0xd9a8 "SELECT YOUR POSITION"
+C 0xd9af columna 13
+C 0xd9b1 fila 11
+C 0xd9b3 "#   #"
+C 0xd9ba columna 13
+C 0xd9bc fila 12
+C 0xd9be "#   #"
+C 0xd9c5 columna 13
+C 0xd9c7 fila 13
+C 0xd9c9 "#   #"
+C 0xd9d0 columna 13
+C 0xd9d2 fila 14
+C 0xd9d4 "#   #"
+C 0xd9db empieza por la 5
+C 0xd9dd la calle del jugador
+C 0xd9e7 columna 8
+C 0xd9e9 fila 16
+C 0xd9eb "PUSH SPACE KEY !!"
+C 0xd9f2 107 vueltas como mucho: si no se pulsa, sale sola
+C 0xd9f9 el sonido 0x01: el roce
+C 0xd9fb el boton cuenta como apretado: hay que soltarlo antes
+C 0xda01 a cero: la cuenta de cuadros
+L 0xda04 otra_calle_mas
+C 0xda07 tres notas que van girando
+C 0xda09 canal B
+C 0xda0e pulsado?
+C 0xda16 la calle del jugador
+C 0xda19 la calle siguiente
+C 0xda1a del 8 se pasa al 1
+L 0xda20 pinta_la_calle
+C 0xda20 la calle del jugador
+C 0xda30 se acabaron las vueltas
+C 0xda35 la cuenta de cuadros
+C 0xda38 cada 10 cuadros
+C 0xda43 cambia el letrero
+C 0xda49 a cero: la cuenta de cuadros
+L 0xda4c pinta_push
+C 0xda52 con letras de color...
+C 0xda54 ...o en negro
+L 0xda56 pon_push
+C 0xda56 columna 8
+C 0xda58 fila 16
+C 0xda63 la nota siguiente
+L 0xda69 guarda_nota
+C 0xda6d a cero: la otra cuenta de cuadros
+L 0xda71 espera_3
+C 0xda71 la otra cuenta de cuadros
+C 0xda74 3 cuadros por calle
+L 0xda80 calle_elegida
+C 0xda80 columna 8
+C 0xda82 fila 16
+C 0xda84 "PUSH SPACE KEY !!"
+C 0xda8b columna 5
+C 0xda8d fila 19
+C 0xda8f "I WISH YOU GOOD LUCK !"
+C 0xda99 a cero: la cuenta de cuadros
+L 0xda9c espera_despedida
+C 0xda9c la cuenta de cuadros
+C 0xda9f 40 cuadros
+C 0xdaa9 musica permitida
+C 0xdaac la musica
+L 0xdab2 espera_musica_2
+C 0xdab2 la musica esta sonando
+C 0xdab9 a cero: musica permitida
+L 0xdabd premios Pasada la meta: YOU ARE CHAMPIONS, el puesto, el tiempo y la suma
+C 0xdac3 a cero: la cuenta de cuadros
+L 0xdac6 espera_80
+C 0xdac6 la cuenta de cuadros
+C 0xdac9 80 cuadros
+C 0xdad3 musica permitida
+C 0xdad6 la musica de la llegada
+L 0xdade parpadea_enhorabuena CONGRATULATIONS mientras suena la musica
+C 0xdae6 columna 7
+C 0xdae8 fila 8
+C 0xdaea "CONGRATULATIONS !!"
+L 0xdaf3 apaga_enhorabuena
+C 0xdaf3 columna 7
+C 0xdaf5 fila 8
+L 0xdafc espera_enhorabuena
+C 0xdaff a cero: la cuenta de cuadros
+L 0xdb02 espera_10
+C 0xdb02 la musica esta sonando
+C 0xdb08 la cuenta de cuadros
+C 0xdb0b 10 cuadros
+L 0xdb16 suma_los_premios
+C 0xdb16 la misma musica otra vez
+C 0xdb1c columna 7
+C 0xdb1e fila 8
+C 0xdb25 columna 6
+C 0xdb27 fila 4
+C 0xdb29 "YOU ARE CHAMPIONS !!"
+C 0xdb36 a cero: la cuenta de cuadros
+C 0xdb3a columna 10
+C 0xdb3c fila 6
+C 0xdb3e "-- BONUS --"
+L 0xdb46 espera_puesto
+C 0xdb49 la cuenta de cuadros
+C 0xdb4c 80 cuadros
+C 0xdb55 columna 8
+C 0xdb57 fila 8
+C 0xdb59 "RANK"
+C 0xdb60 el puesto
+C 0xdb66 dos bytes por puesto
+C 0xdb68 cuarenta premios, uno por puesto
+C 0xdb6f se guarda
+L 0xdb7b espera_tiempo
+C 0xdb7e la cuenta de cuadros
+C 0xdb81 160 cuadros
+C 0xdb8a columna 8
+C 0xdb8c fila 10
+C 0xdb8e "TIME"
+C 0xdb95 los segundos
+C 0xdb98 por 10
+C 0xdb99 por 10
+C 0xdb9e mas las decimas
+C 0xdba6 500
+C 0xdba9 por 10: las decimas que hay en 500 segundos
+C 0xdbb0 menos las gastadas: un punto por decima (diez en pantalla)
+L 0xdbb6 a_bcd
+C 0xdbb6 de binario a BCD, contando de uno en uno
+C 0xdbba una menos
+C 0xdbbc una mas en BCD
+L 0xdbc7 pinta_premio_de_tiempo
+C 0xdbc7 premio del tiempo
+L 0xdbd3 espera_total
+C 0xdbd6 la cuenta de cuadros
+C 0xdbd9 240 cuadros
+C 0xdbe2 columna 8
+C 0xdbe4 fila 12
+C 0xdbe6 "TOTAL"
+C 0xdbed premio del puesto
+C 0xdbf0 la suma, en BCD
+C 0xdbf4 decenas y unidades
+C 0xdbf9 millares y centenas
+C 0xdbfc el total
+L 0xdc08 espera_musica_3
+C 0xdc0b la musica esta sonando
+C 0xdc11 columna 6
+C 0xdc13 fila 4
+C 0xdc15 "YOU ARE CHAMPIONS !!"
+C 0xdc1c sin caballo de regalo: ya no sirve
+C 0xdc1e caballo de regalo ya dado
+C 0xdc21 el total
+C 0xdc25 a los puntos
+C 0xdc2b a cero: la cuenta de cuadros
+L 0xdc2e espera_final
+C 0xdc2e la cuenta de cuadros
+C 0xdc31 320 cuadros
+C 0xdc3f y GAME OVER
+L 0xdc42 parpadea_campeones YOU ARE CHAMPIONS !! se enciende y se apaga cada 10 cuadros. Sale en cualquier puesto
+C 0xdc42 la otra cuenta de cuadros
+C 0xdc54 columna 6
+C 0xdc56 fila 4
+C 0xdc58 "YOU ARE CHAMPIONS !!"
+L 0xdc61 apaga_campeones
+C 0xdc61 columna 6
+C 0xdc63 fila 4
+L 0xdc6a cuenta_otra_vez
+C 0xdc6e a cero: la otra cuenta de cuadros
+L 0xdc72 titulo El titulo, las dos pantallas de instrucciones y la demostracion, en bucle y sin sonido
+C 0xdc7a demostracion
+C 0xdc7d mudo
+L 0xdc80 vuelta_del_titulo
+C 0xdc89 y la demostracion, que acaba volviendo aqui
+L 0xdc8e pantalla_del_titulo
+C 0xdc94 el rotulo, en las filas 4 a 7
+C 0xdc9b 128 casillas
+L 0xdc9f otra_del_rotulo
+C 0xdca8 columna 1
+C 0xdcaa fila 19
+C 0xdcac "COPYRIGHT (C) 1984 BY PONY INC."
+C 0xdcb3 columna 1
+C 0xdcb5 fila 21
+C 0xdcb7 "COMPUTER DESIGN BY M.ICHINOSEKI"
+C 0xdcbe columna 8
+C 0xdcc0 fila 14
+C 0xdcc2 "KIKAKU---TOHO-TOWA"
+C 0xdcc9 columna 8
+C 0xdccb fila 16
+C 0xdccd "SEISAKU--"
+C 0xdcd4 columna 14
+C 0xdcd6 fila 16
+C 0xdcd8 "PONY INC."
+C 0xdcdf columna 8
+C 0xdce1 fila 11
+C 0xdce3 "PUSH SPACE KEY !!"
+C 0xdcec 31 cambios de letrero
+L 0xdcee otro_parpadeo
+C 0xdcf1 a cero: la cuenta de cuadros
+L 0xdcf4 espera_titulo
+C 0xdcf9 la cuenta de cuadros
+C 0xdcfc 25 cuadros
+C 0xdd0c el letrero, en negro
+L 0xdd0e pon_letrero
+C 0xdd0f columna 8
+C 0xdd11 fila 11
+L 0xdd1c instrucciones_teclado
+C 0xdd22 columna 10
+C 0xdd24 fila 3
+C 0xdd26 "KEY FUNCTION"
+C 0xdd2d columna 8
+C 0xdd2f fila 7
+C 0xdd31 "--USE KEY BOARD--"
+C 0xdd3a cuatro cambios
+L 0xdd3c otro_parpadeo_2
+C 0xdd3f a cero: la cuenta de cuadros
+L 0xdd42 espera_28
+C 0xdd47 la cuenta de cuadros
+C 0xdd4a 28 cuadros
+C 0xdd5c huecos
+L 0xdd5e pon_uso
+C 0xdd60 columna 8
+C 0xdd62 fila 7
+C 0xdd6a columna 2
+C 0xdd6c fila 11
+C 0xdd6e "###"
+C 0xdd75 columna 2
+C 0xdd77 fila 12
+C 0xdd79 "#A# - UP"
+C 0xdd80 columna 2
+C 0xdd82 fila 13
+C 0xdd84 "###"
+C 0xdd8b columna 3
+C 0xdd8d fila 14
+C 0xdd8f "###"
+C 0xdd96 columna 3
+C 0xdd98 fila 15
+C 0xdd9a "#Z# - DOWN"
+C 0xdda1 columna 3
+C 0xdda3 fila 16
+C 0xdda5 "###"
+C 0xddac columna 23
+C 0xddae fila 11
+C 0xddb0 "######"
+C 0xddb7 columna 23
+C 0xddb9 fila 12
+C 0xddbb "#<-##->#"
+C 0xddc2 columna 23
+C 0xddc4 fila 13
+C 0xddc6 "######"
+C 0xddcd columna 22
+C 0xddcf fila 14
+C 0xddd1 "SPEED UP"
+C 0xddd8 columna 9
+C 0xddda fila 17
+C 0xdddc "#############"
+C 0xdde3 columna 9
+C 0xdde5 fila 18
+C 0xdde7 "#   SPACE   #"
+C 0xddee columna 9
+C 0xddf0 fila 19
+C 0xddf2 "#############"
+C 0xddf9 columna 10
+C 0xddfb fila 20
+C 0xddfd "JUMP OR WHIP"
+C 0xde07 a cero: la cuenta de cuadros
+L 0xde0a espera_480
+C 0xde0d la cuenta de cuadros
+C 0xde10 480 cuadros: 8 segundos
+L 0xde19 instrucciones_mando
+C 0xde1c columna 10
+C 0xde1e fila 3
+C 0xde20 "KEY FUNCTION"
+C 0xde27 columna 8
+C 0xde29 fila 7
+C 0xde2b "--USE JOY STICK--"
+L 0xde36 otro_parpadeo_3
+C 0xde39 a cero: la cuenta de cuadros
+L 0xde3c espera_28_mando
+C 0xde41 la cuenta de cuadros
+C 0xde56 huecos
+L 0xde58 pon_uso_2
+C 0xde5a columna 8
+C 0xde5c fila 7
+C 0xde64 columna 2
+C 0xde66 fila 16
+C 0xde68 "BUTTON--"
+C 0xde6f columna 10
+C 0xde71 fila 15
+C 0xde73 "JUMP"
+C 0xde7a columna 11
+C 0xde7c fila 16
+C 0xde7e "OR"
+C 0xde85 columna 10
+C 0xde87 fila 17
+C 0xde89 "WHIP"
+C 0xde90 columna 17
+C 0xde92 fila 13
+C 0xde94 "<-.->"
+C 0xde9b columna 21
+C 0xde9d fila 13
+C 0xde9f "SPEED UP"
+C 0xdea6 columna 18
+C 0xdea8 fila 16
+C 0xdeaa "^"
+C 0xdeaf columna 18
+C 0xdeb1 fila 18
+C 0xdeb3 "v"
+C 0xdeb8 columna 21
+C 0xdeba fila 16
+C 0xdebc "UP"
+C 0xdec3 columna 21
+C 0xdec5 fila 18
+C 0xdec7 "DOWN"
+C 0xded1 a cero: la cuenta de cuadros
+L 0xded4 espera_480_mando
+C 0xded7 la cuenta de cuadros
+L 0xdee3 demostracion

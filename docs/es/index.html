@@ -1,0 +1,99 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Champions - Grand National - desensamblado comentado</title>
+<style>
+:root{--tinta:#cfd0d4;--suave:#83868f;--fondo:#000;--panel:#0c0e13;--linea:#23262e;
+  --rojo:#ff897d;--cyan:#65dbef;--verde:#3eb849;--oro:#ded087}
+@media (prefers-color-scheme:light){:root{--tinta:#191a1e;--suave:#5a5d66;--fondo:#e9e7e1;
+  --panel:#f7f6f2;--linea:#d0cdc5;--rojo:#b23f34;--cyan:#1c6b7c;--verde:#2b7734;--oro:#8a7420}}
+:root[data-theme="dark"]{--tinta:#cfd0d4;--suave:#83868f;--fondo:#000;--panel:#0c0e13;
+  --linea:#23262e;--rojo:#ff897d;--cyan:#65dbef;--verde:#3eb849;--oro:#ded087}
+:root[data-theme="light"]{--tinta:#191a1e;--suave:#5a5d66;--fondo:#e9e7e1;--panel:#f7f6f2;
+  --linea:#d0cdc5;--rojo:#b23f34;--cyan:#1c6b7c;--verde:#2b7734;--oro:#8a7420}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);padding:0 1.25rem 6rem;
+  font:15px/1.7 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.w{max-width:1120px;margin:0 auto}
+.n{max-width:68ch}
+h1,h2,h3,h4{font-weight:400;text-wrap:balance}
+a{color:var(--cyan)}
+img{image-rendering:pixelated;max-width:100%;height:auto;display:block}
+header.top{display:flex;flex-direction:column;align-items:center;gap:1.5rem;
+  padding:4rem 0 2rem;text-align:center}
+header.top img{width:min(100%,642px)}
+.claim{max-width:60ch;color:var(--suave);font-size:1.05rem}
+.claim b{color:var(--tinta);font-weight:400}
+.ficha{display:flex;flex-wrap:wrap;justify-content:center;gap:0 1.5rem;width:100%;
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);
+  border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);padding:.85rem 0}
+.ficha b{color:var(--rojo);font-weight:400}
+nav{display:flex;flex-wrap:wrap;gap:1.25rem;justify-content:center;padding:1.25rem 0;
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+nav a{color:var(--suave);text-decoration:none;border-bottom:1px solid transparent}
+nav a:hover,nav a:focus{color:var(--tinta);border-bottom-color:var(--rojo)}
+nav.docs{border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);
+  margin-bottom:1rem}
+section{margin-top:4.5rem;scroll-margin-top:1rem}
+section>h2{font-size:1rem;letter-spacing:.1em;text-transform:uppercase;
+  border-left:3px solid var(--rojo);padding-left:.9rem;margin:0 0 1.5rem}
+.cifras{display:grid;gap:1px;background:var(--linea);border:1px solid var(--linea);
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.cifra{background:var(--panel);padding:1.1rem}
+.cifra b{display:block;font-size:1.7rem;color:var(--oro);font-weight:400;
+  font-variant-numeric:tabular-nums;line-height:1.2}
+.cifra span{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--suave)}
+.hall{border-top:1px solid var(--linea);padding-top:1.75rem;margin-top:2.5rem}
+.hall:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.hall h3{margin:0 0 .75rem;font-size:1.15rem;color:var(--rojo)}
+.hall h4{color:var(--oro);margin:1.5rem 0 .5rem;font-size:.95rem}
+.hall p{margin:0 0 1rem}
+pre.asm{background:var(--panel);border-left:2px solid var(--verde);margin:1.25rem 0;
+  padding:1rem 1.1rem;overflow-x:auto;font-size:13px;line-height:1.6;color:var(--tinta)}
+.par{display:grid;gap:1.25rem;grid-template-columns:1fr}
+@media(min-width:820px){.par{grid-template-columns:1fr 1fr}}
+.par figure{margin:0}
+table{border-collapse:collapse;width:100%;margin:1.25rem 0;font-size:13px;display:block;
+  overflow-x:auto}
+th,td{text-align:left;padding:.5rem .75rem;border-bottom:1px solid var(--linea)}
+th{color:var(--suave);font-weight:400;font-size:11px;letter-spacing:.07em;text-transform:uppercase}
+td.num{font-variant-numeric:tabular-nums;color:var(--oro)}
+.nivel{margin-top:2rem}
+.nivel h3{margin:0 0 .9rem;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase}
+.nivel em{color:var(--cyan);font-style:normal}
+.sep{color:var(--suave);margin:0 .6rem}
+.rejilla{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.rejilla figure{margin:0;background:var(--panel);box-shadow:0 0 0 1px var(--linea)}
+.rejilla figcaption{display:flex;justify-content:space-between;padding:.45rem .65rem;
+  font-size:11px;color:var(--suave);border-top:1px solid var(--linea)}
+.dir{font-variant-numeric:tabular-nums;color:var(--verde)}
+footer{margin-top:5rem;padding-top:1.5rem;border-top:1px solid var(--linea);
+  color:var(--suave);font-size:12px}
+
+/* Aviso de trabajo en curso: tiene que verse antes que las cifras, porque un
+   100% mal leido hace mas dano que no ponerlo. */
+.aviso{background:#3a2a10;border-left:3px solid var(--oro);margin:1.5rem auto;
+  padding:1rem 1.2rem;max-width:900px;border-radius:4px}
+.aviso p{margin:0;color:var(--tinta);font-size:15px;line-height:1.65}
+.galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1.5rem;margin:1.5rem 0}
+.galeria figure{margin:0}
+.galeria img{width:100%;height:auto;image-rendering:pixelated;
+  border:1px solid var(--linea);border-radius:3px}
+.galeria figcaption{color:var(--suave);font-size:13px;margin-top:.5rem}
+td audio{min-width:270px}
+audio{display:block;width:100%;max-width:640px;margin:.75rem 0 1.5rem}
+</style>
+<header class="top">
+  <img src="data:image/png;base64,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" alt="Champions - Grand National">
+  <p class="claim">Una carrera de caballos de 7.220 metros, con 30 obst&aacute;culos y 39 rivales. Aqu&iacute; est&aacute; entera y comentada, con el recorrido, desde d&oacute;nde se salta cada obst&aacute;culo y <b>una carrera jugada sin un solo fallo</b>. Y sus secretos: <b>un mensaje para quien copie el programa</b>, un obst&aacute;culo de 2.000 puntos que no sale nunca y un caballo que se convierte en poste.</p>
+  <p class="ficha">Pony, marca Ponyca - <b>(c) 1984</b> - por <b>M. Ichinoseki</b> - cinta de <b>23.838 bytes</b> - <b>MSX</b> - Volcado <b>29e573f4...</b></p>
+</header>
+<p class="ficha" style="border:1px solid var(--oro);padding:.8em 1em;margin:1.5em 0">
+<b>Aqu&iacute; no hay capturas de otro emulador.</b> Cada imagen sale de <b>los datos de la cinta</b> o de <b>ejecutarla</b> en un Z80 escrito en Python, y las carreras est&aacute;n jugadas con las teclas.</p>
+<nav><a href="EL-JUEGO.html">El juego</a><a href="LOS-OBSTACULOS.html">Los obst&aacute;culos</a><a href="LOS-DIBUJOS.html">Los dibujos</a><a href="EL-SONIDO.html">El sonido</a><a href="LOS-TEXTOS.html">Los textos</a><span style="opacity:.35">|</span><a href="SECRETOS-Y-FALLOS.html">Secretos y fallos</a><span style="opacity:.35">|</span><a href="POR-DENTRO.html">Por dentro</a><a href="../" style="margin-left:auto;color:var(--oro)">In English</a></nav>
+<section id="numbers">
+  <h2>La cinta en cifras</h2>
+  <div class="cifras"><div class="cifra"><b>100 %</b><span>del binario explicado</span></div><div class="cifra"><b>441</b><span>rutinas y etiquetas</span></div><div class="cifra"><b>48,0 %</b><span>del listado comentado</span></div><div class="cifra"><b>9.968</b><span>bytes de código</span></div><div class="cifra"><b>13.296</b><span>bytes de datos</span></div><div class="cifra"><b>0</b><span>bytes sin identificar</span></div></div>
+</section>
+<section id="pages"><h2>Lo que hay dentro</h2><div class="hall"><h3>El juego</h3><ul><li><a href="EL-JUEGO.html">El juego</a>: c&oacute;mo se corre, el l&aacute;tigo, los rivales y los puntos.</li><li><a href="LOS-OBSTACULOS.html">Los obst&aacute;culos</a>: los nueve, desde d&oacute;nde se saltan, el recorrido y las curvas.</li><li><a href="LOS-DIBUJOS.html">Los dibujos</a>: los caballos, los &aacute;rboles y las pantallas.</li><li><a href="EL-SONIDO.html">El sonido</a>: cinco m&uacute;sicas y 35 efectos, en MP3.</li><li><a href="LOS-TEXTOS.html">Los textos</a>: todo lo que escribe, traducido, y qui&eacute;n lo firma.</li></ul></div><div class="hall"><h3>Curiosidades</h3><ul><li><a href="SECRETOS-Y-FALLOS.html">Secretos y fallos</a>: el mensaje escondido, el obst&aacute;culo que falta y el caballo que se vuelve poste.</li></ul></div><div class="hall"><h3>Por dentro</h3><ul><li><a href="POR-DENTRO.html">Por dentro</a>: rehacer la cinta, el bucle de la carrera, el movimiento y la memoria.</li></ul></div></section>
+<footer><p>Esto es trabajo de documentación y preservación: el código y los gráficos siguen siendo de sus autores y de Pony, y la imagen de la cinta no se distribuye.</p></footer>

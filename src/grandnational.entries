@@ -1,0 +1,4 @@
+0xB300  # el arranque que dice la cabecera del binario de la cinta
+0xCE1A  # la interrupcion: 0xCA86-0xCA8E escribe en el gancho H.TIMI (0xFD9F) un jp a esta direccion
+!tabla 0xD110 7  # las siete ordenes de la musica (M T S V o L R): 0xD104-0xD10F indexa aqui con lo que le queda a cpir y hace jp (hl)
+0xCE7E  # quita el gancho H.TIMI. No llega nadie: 0xCE7E no sale en ningun call, jp ni palabra del fichero
