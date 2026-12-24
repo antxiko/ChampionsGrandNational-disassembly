@@ -50,7 +50,7 @@ def bytes_de_datos(v):
     n = 0
     for ln in lee_texto(ASM[v]).splitlines():
         m = FILA.match(ln)
-        if m:
+        if m and int(m.group(3), 16) < 0x10000:
             toks = [t for t in m.group(2).split(",") if t.strip()]
             n += len(toks) * (1 if m.group(1) == "b" else 2)
     return n
@@ -101,7 +101,7 @@ class LasCifras(unittest.TestCase):
 
 class SinNombresDeOtroJuego(unittest.TestCase):
     def _revisa(self, ruta):
-        texto = lee_texto(ruta)
+        texto = re.sub(r"data:image/png;base64,[A-Za-z0-9+/=]+", "", lee_texto(ruta))     # una imagen no nombra a nadie
         for juego in OTROS_JUEGOS:
             self.assertNotIn(juego, texto, "%s nombra a %s" % (ruta, juego))
 

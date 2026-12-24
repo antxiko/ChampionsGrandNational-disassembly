@@ -31,6 +31,8 @@ Almost everything is in English, with a little katakana.
 
 The title says Toho-Towa, Pony Inc. and M. Ichinoseki. The comments of the loader, seen only by whoever lists it, also have a "(C) 1984 EMBASSY PICTURES", the date 21 August 1984 and a reference, K35X5068. With that copyright and that title, it is most likely the game of the film *Champions*, but that is a guess: the tape does not say so.
 
+The M. stands for **Makoto**: that is how [Fruit Panic](https://antxiko.github.io/FruitPanic-disassembly/), from Pony and three months earlier, is signed in full. The two games share nearly all of the music interpreter.
+
 ## A loader that has been touched up
 
 While it loads, this tape says **"\*\* Cargando el programa \*\*"**, "loading the program" in Spanish. It is not the original. There is another dump with the game identical byte for byte and a longer loader: it says "\*\* Loading program \*\*" and also draws a five-line title, lines 240 to 280, with the same credits. Here those lines are missing, and the numbering jumps from 230 to 290. Somebody took them out and translated the notice; the tape does not say who.
